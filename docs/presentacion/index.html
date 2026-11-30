@@ -25,11 +25,11 @@
  <p class="bottom-note">Hipótesis a contrastar con AUC y ganancia a un número fijo de contactos.</p>
 </section>
 <section id="tiempo" data-title="Diseño temporal" data-source="design">
- <p class="eyebrow">02 / DISEÑO</p><h2>El tiempo organiza<br>la comparación</h2>
- <div class="timeline" aria-label="Entrenamiento marzo a agosto, test octubre de 2019"><div class="history">Ene–Feb<small>Historia</small></div><div class="train">Marzo–Agosto<small>Entrenamiento final e imputadores</small></div><div class="history">Sep<small>Historia</small></div><div class="test">Octubre<small>Test</small></div></div>
- <div class="two compact"><div><h3>Configuración elegida con el<br>modelo sin imputación (E0)</h3><p>Optuna prueba 50 configuraciones.<br>Aprende en marzo–junio y elige en agosto.</p></div><div><h3>Comparación congelada</h3><p>Fijamos parámetros, árboles y N.<br>Cada método usa las mismas 30 semillas.</p></div></div>
- <p class="memory-cue"><b>Train:</b> aprender. <b>Validación:</b> elegir la configuración. <b>Test:</b> evaluar el resultado final.</p>
- <p class="bottom-note">2019. Auditoría compartida de ceros. Noviembre y diciembre definen el target de octubre.</p>
+ <p class="eyebrow">02 / DISEÑO · 2019</p><h2>Selección y<br>entrenamiento final</h2>
+ <div class="time-stage"><div class="time-stage-label"><span>01 / ELEGIR</span><h3>Configuración en E0</h3><p>50 pruebas de Optuna<br>sobre el modelo sin imputación</p></div><div class="timeline selection-timeline" aria-label="Selección: entrenar con marzo a junio y validar en agosto"><div class="train">Marzo–Junio<small>Entrenar cada configuración</small></div><div class="history">Agosto<small>Validar y elegir<br>parámetros, árboles y N</small></div></div></div>
+ <div class="time-stage"><div class="time-stage-label"><span>02 / COMPARAR</span><h3>Todos los métodos</h3><p>Configuración ya fijada<br>30 semillas comunes</p></div><div class="timeline final-timeline" aria-label="Comparación final: entrenar con marzo a agosto, usar septiembre como historia y evaluar en octubre"><div class="train">Marzo–Agosto<small>Entrenar modelos<br>e imputadores</small></div><div class="history">Septiembre<small>Historia para<br>octubre</small></div><div class="test">Octubre<small>Test:<br>evaluación final</small></div></div></div>
+ <p class="memory-cue"><b>Agosto cambia de rol:</b> primero valida la configuración; después entra al train final.<br><b>Septiembre aporta historia:</b> lags, deltas y forward fill para octubre.</p>
+ <p class="bottom-note">Ene–feb aportan historia para marzo. Nov–dic definen el target de octubre. En la corrida publicada de EXP1 se reutilizó la selección de E0, sin repetir Optuna.</p>
 </section>
 <section id="familias" data-title="Dos familias experimentales" data-source="design">
  <p class="eyebrow">02 / DISEÑO</p><h2>Dos familias,<br>dos condiciones</h2>

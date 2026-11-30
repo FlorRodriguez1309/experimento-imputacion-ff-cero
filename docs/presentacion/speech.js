@@ -10,8 +10,9 @@ const speeches = {
     'La hipótesis es que la ausencia de un dato puede contener información. Si lo rellenamos, podríamos perder parte de esa señal. Por eso también probamos indicadores: una variable que marca con uno si el dato faltaba y con cero si estaba presente. Que ayuden es algo que tenemos que comprobar.'
   ],
   tiempo: [
-    'Para comparar respetamos el orden del tiempo. Primero elegimos la configuración usando el modelo sin imputación, que llamamos E0. Probamos 50 configuraciones con Optuna, entrenando de marzo a junio y evaluando en agosto.',
-    'Después fijamos esa configuración y la cantidad de contactos para cada experimento. Entrenamos los modelos finales de marzo a agosto y los evaluamos en octubre. Los meses anteriores aportan historia para construir las variables temporales. Octubre queda como el mismo test para todos los métodos de cada experimento.'
+    'Hay dos etapas distintas. En la selección original usamos el modelo sin imputación, E0. Optuna probó 50 configuraciones entrenando con marzo a junio de 2019 y validando en agosto. Con ese E0 elegimos los parámetros, la cantidad de árboles y N, la cantidad de contactos. La corrida publicada de EXP1 reutilizó la selección guardada, sin volver a ejecutar Optuna.',
+    'Para la comparación final fijamos esa configuración dentro de cada experimento y entrenamos los modelos de todos los métodos con marzo a agosto, usando las mismas treinta semillas. Por eso agosto cambia de función: primero sirvió para validar y después se incorporó al entrenamiento final. Octubre quedó como test y no participó en la elección de la configuración.',
+    'Septiembre aporta historia para construir los lags y deltas de octubre y para aplicar forward fill; sus filas no se usan para entrenar los modelos finales. Enero y febrero cumplen esa función de historia para marzo. Noviembre y diciembre se usan para determinar la etiqueta de octubre.'
   ],
   familias: [
     'Organizamos el trabajo en dos experimentos. El experimento 1, o EXP1, usa las variables originales y sus valores y cambios de meses anteriores. El experimento 2, o EXP2, agrega indicadores de ausencia y su historia temporal.',

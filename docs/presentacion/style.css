@@ -42,6 +42,18 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .reveal .memory-cue{font-size:24px;line-height:1.4;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
 .memory-cue b,.chart-guide b{font-weight:600;color:var(--ink)}
 .dark .memory-cue{border-color:#53584d;color:#c0c3b7}.dark .memory-cue b{color:var(--paper)}
+#tiempo h2{margin-bottom:32px}
+.time-stage{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:stretch}
+.time-stage+.time-stage{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.time-stage-label>span{display:block;font-size:16px;letter-spacing:.12em;color:var(--accent);margin-bottom:12px}
+.time-stage-label h3{font-size:28px;margin-bottom:12px}
+.time-stage-label p{font-size:22px;color:var(--muted)}
+.time-stage .timeline{margin:0;gap:4px}
+.time-stage .timeline>div{padding:22px 20px;font-size:28px}
+.time-stage .timeline small{font-size:20px;line-height:1.4;margin-top:18px}
+.selection-timeline .train,.selection-timeline .history{flex:1}
+.final-timeline .train{flex:1.6}.final-timeline .history,.final-timeline .test{flex:1}
+#tiempo .memory-cue{margin-top:28px;padding-top:20px;font-size:23px}
 .reveal .chart-guide{font-size:22px;line-height:1.4;margin-bottom:18px;color:var(--muted)}
 #familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
@@ -69,6 +81,16 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
  .reveal .native-missing h3{font-size:18px}
  .reveal .native-missing p{font-size:18px}
  .native-missing br{display:none}
+ #tiempo h2{margin-bottom:30px}
+ .time-stage{grid-template-columns:1fr;gap:18px}
+ .time-stage-label>span{font-size:13px;margin-bottom:10px}
+ .time-stage-label h3{font-size:24px;margin-bottom:10px}
+ .time-stage-label p{font-size:18px}
+ .time-stage .timeline{flex-wrap:wrap}
+ .time-stage .timeline>div{font-size:19px;padding:18px 14px;min-width:120px}
+ .time-stage .timeline small{font-size:16px;margin-top:12px}
+ .final-timeline .train{flex-basis:100%}
+ #tiempo .memory-cue{font-size:18px}
  .reveal .memory-cue{font-size:18px;margin-top:25px;padding-top:18px}
  .reveal .chart-guide{font-size:18px;margin-bottom:18px}
  #familias .family-columns{margin-top:0}#familias .specs{margin-top:22px}
