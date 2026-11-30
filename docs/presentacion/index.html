@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=historia-resultados-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=historia-resultados-20261130"></script><script defer src="app.js?v=historia-resultados-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=proximas-pruebas-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=proximas-pruebas-20261130"></script><script defer src="app.js?v=proximas-pruebas-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -199,14 +199,13 @@
  <div class="two result-columns"><div><h3>EXP1</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>FF + mediana posterior</b><strong>0,938251</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge y FF + cero</b><strong>295,82 M$</strong></div></div><div><h3>EXP2</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>Ceros directos</b><strong>0,937779</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge iterativo</b><strong>297,22 M$</strong></div></div></div>
  <p class="memory-cue"><b>AUC:</b> ranking completo. <b>Ganancia:</b> primeros N contactos.<br>Estos máximos observados describen los ensambles, sin probar superioridad estadística.</p>
 </section>
-<section id="conclusiones" data-title="Conclusiones y próximo experimento" data-source="stats" class="dark">
+<section id="conclusiones" data-title="Conclusiones" data-source="stats" class="dark">
  <p class="eyebrow">07 / CONCLUSIONES</p><h2>La imputación puede ayudar.<br>Depende de la configuración.</h2>
  <div class="conclusion"><b>Métodos principales</b><p>Ridge en EXP2 mejora significativamente la ganancia frente a NaN<br><span>+5,17 M$ de media · p Holm ≈ 0,000117</span></p></div><div class="conclusion"><b>Variantes de FF</b><p>Ninguna mejora significativamente la ganancia frente a FF solo<br><span>FF + cero sí mejora el AUC frente a FF solo.</span></p></div>
- <div class="next-step"><span>PRÓXIMO EXPERIMENTO</span><strong>Otra ventana temporal</strong><small>Indicadores: comparar con y sin ellos, manteniendo parámetros, árboles y N. Ensambles: comparación por cliente.</small></div>
 </section>
 <section id="limites" data-title="Qué más podemos probar" data-source="limits">
  <p class="eyebrow">08 / PRÓXIMAS PRUEBAS</p><h2>Qué más podemos probar</h2>
- <div class="limit-list"><div><b>Otros meses</b><span>Repetir la evaluación para ver si los resultados se mantienen.</span></div><div><b>Parámetros por método</b><span>Elegir una configuración para cada imputación y comparar con la actual, elegida sobre NaN.</span></div><div><b>Un test nuevo</b><span>Reservar otro período para evaluar las variantes que propongamos.</span></div><div><b>Indicadores por separado</b><span>Medir cuánto aportan las marcas de ausencia y cuánto el contador de faltantes.</span></div><div><b>Comparar ensambles de FF</b><span>Contrastar sus predicciones para los mismos clientes, alineadas por identificador.</span></div></div>
+ <div class="limit-list"><div><b>Otra ventana temporal</b><span>Repetir la evaluación en otros meses para ver si los resultados se mantienen.</span></div><div><b>Parámetros por método</b><span>Elegir una configuración para cada imputación y comparar con la actual, elegida sobre NaN.</span></div><div><b>Un test nuevo</b><span>Reservar otro período para evaluar las variantes que propongamos.</span></div><div><b>Con y sin indicadores</b><span>Comparar con los mismos parámetros, árboles y N. Medir aparte el aporte del contador de faltantes.</span></div><div><b>Comparar ensambles de FF</b><span>Contrastar sus predicciones para los mismos clientes, alineadas por identificador.</span></div></div>
  <button class="text-button" data-dialog="historical">Ver histórico marzo–junio</button><p class="bottom-note">El histórico se conserva por separado: cambia el train y falta una identidad completa de la corrida.</p>
 </section>
 <section id="fuentes" data-title="Fuentes y reproducción" data-source="bibliography">
