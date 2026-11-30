@@ -88,6 +88,9 @@ body:not(.read-mode) #variantes .chart{height:350px}
 #familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
 #ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}
+#ff-cero .ff-evaluation-note{font-size:23px;line-height:1.4;margin-top:28px;color:#c0c3b7}
+#ff-cero .ff-evaluation-note b{color:var(--paper);font-weight:600}
+@media(max-width:700px){#ff-cero .ff-evaluation-note{font-size:19px}}
 #inferencia .inference-lead{font-size:25px;line-height:1.45}
 #inferencia .inference-lead+.inference-lead{margin-top:15px}
 #inferencia .inference-lead b,#inferencia .stat-flow strong{font-weight:600;color:var(--ink)}
