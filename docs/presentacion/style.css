@@ -94,7 +94,7 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .ridge-variables{display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr;align-items:center;text-align:center;margin-top:20px}
 .ridge-variables>div{border:1px solid var(--line);background:var(--paper);padding:9px 4px}
 .ridge-variables small{display:block;font-size:17px;color:var(--muted)}
-.ridge-variables b{display:block;font-size:32px;font-weight:600;line-height:1.1;margin-top:3px}
+.ridge-variables b{display:block;font-size:24px;font-weight:600;line-height:1.1;margin-top:3px}
 .ridge-variables>span{font-size:29px;color:var(--accent)}
 .ridge-loop{position:relative;height:81px}
 .ridge-loop svg{width:100%;height:78px;overflow:visible}

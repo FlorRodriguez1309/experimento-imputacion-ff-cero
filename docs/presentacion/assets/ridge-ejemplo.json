@@ -1,18 +1,23 @@
 {
   "kind": "simulated_teaching_example_not_experiment_results",
-  "description": "Dos variables simuladas; cada regresión usa la otra variable.",
+  "description": "Saldo y consumo mensual simulados, en miles de pesos. Cada fila representa un cliente en un mes y cada regresión usa la otra variable.",
   "sklearn_version": "1.9.1",
   "tracked_row_zero_based": 28,
-  "observed_B": 91.29032258064517,
+  "observed_monthly_consumption": 91.29032258064517,
   "rounds_run": 4,
-  "A_after_round_including_initial_median": [
+  "balance_after_round_including_initial_median": [
     101.08019437278693,
     157.64196971908092,
     161.40183918151854,
     161.47635262732678,
     161.47805121429352
   ],
-  "observed_data_A_B": [
+  "columns": [
+    "saldo",
+    "consumo_mensual"
+  ],
+  "units": "miles de pesos",
+  "observed_data": [
     [
       37.742453717789886,
       10.0

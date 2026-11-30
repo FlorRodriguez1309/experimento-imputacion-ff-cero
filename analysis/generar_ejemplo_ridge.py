@@ -28,9 +28,9 @@ INK, MUTED, ACCENT, LINE = "#21251f", "#686c62", "#d54a2e", "#d5d6c9"
 
 def make_example():
     rng = np.random.default_rng(42)
-    b = np.linspace(10, 100, 32)
-    a = 20 + 1.5 * b + rng.normal(0, 9, len(b))
-    x = np.column_stack((a, b))
+    consumo = np.linspace(10, 100, 32)
+    saldo = 20 + 1.5 * consumo + rng.normal(0, 9, len(consumo))
+    x = np.column_stack((saldo, consumo))
     x[[4, 12, 23, 28], 0] = np.nan
     x[[2, 6, 9, 16, 21, 25], 1] = np.nan
     tracked_row = 28
@@ -45,20 +45,20 @@ def make_example():
     filled = imputer.initial_imputer_.transform(z)
     missing = np.isnan(z)
     trace = [float(scaler.inverse_transform(filled)[tracked_row, 0])]
-    final_a_model = None
+    final_saldo_model = None
     for step, triplet in enumerate(imputer.imputation_sequence_):
         rows = missing[:, triplet.feat_idx]
         filled[rows, triplet.feat_idx] = triplet.estimator.predict(
             filled[rows][:, triplet.neighbor_feat_idx]
         )
         if triplet.feat_idx == 0:
-            final_a_model = triplet.estimator
+            final_saldo_model = triplet.estimator
         if (step + 1) % imputer.n_features_with_missing_ == 0:
             trace.append(float(scaler.inverse_transform(filled)[tracked_row, 0]))
 
     np.testing.assert_allclose(filled, imputer.transform(z), rtol=1e-10, atol=1e-10)
     np.testing.assert_array_equal(filled[~missing], z[~missing])
-    return x, tracked_row, scaler, imputer, final_a_model, trace
+    return x, tracked_row, scaler, imputer, final_saldo_model, trace
 
 
 def chart_axes(ylabel, xlabel):
@@ -81,23 +81,23 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans", "sans-serif"], "svg.fonttype": "none"})
     x, row, scaler, imputer, model, trace = make_example()
-    b_target, initial, final = float(x[row, 1]), trace[0], trace[-1]
+    consumo_target, initial, final = float(x[row, 1]), trace[0], trace[-1]
     complete = ~np.isnan(x).any(axis=1)
-    b_grid = np.linspace(5, 104, 100)
-    predicted = model.predict(((b_grid - scaler.mean_[1]) / scaler.scale_[1])[:, None])
-    a_grid = predicted * scaler.scale_[0] + scaler.mean_[0]
+    consumo_grid = np.linspace(5, 104, 100)
+    predicted = model.predict(((consumo_grid - scaler.mean_[1]) / scaler.scale_[1])[:, None])
+    saldo_grid = predicted * scaler.scale_[0] + scaler.mean_[0]
 
-    fig, ax = chart_axes("Variable A", "Variable B")
+    fig, ax = chart_axes("Saldo (miles de $)", "Consumo mensual (miles de $)")
     ax.scatter(x[complete, 1], x[complete, 0], s=28, color=MUTED, alpha=.7,
-               label="Pares observados", zorder=3)
-    ax.plot(b_grid, a_grid, color=ACCENT, linewidth=2.2, label="Regresión final")
-    ax.scatter([b_target], [initial], s=72, edgecolors=MUTED, facecolors="white", zorder=5)
-    ax.scatter([b_target], [final], s=82, color=ACCENT, marker="D", zorder=5)
-    ax.annotate("", xy=(b_target, final - 6), xytext=(b_target, initial + 6),
+               label="Consumo y saldo observados", zorder=3)
+    ax.plot(consumo_grid, saldo_grid, color=ACCENT, linewidth=2.2, label="Regresión final")
+    ax.scatter([consumo_target], [initial], s=72, edgecolors=MUTED, facecolors="white", zorder=5)
+    ax.scatter([consumo_target], [final], s=82, color=ACCENT, marker="D", zorder=5)
+    ax.annotate("", xy=(consumo_target, final - 6), xytext=(consumo_target, initial + 6),
                 arrowprops={"arrowstyle": "->", "color": ACCENT, "lw": 1.6})
-    ax.annotate("Inicio: mediana", (b_target, initial), xytext=(-15, -23),
+    ax.annotate("Mediana: solo al inicio", (consumo_target, initial), xytext=(-15, -23),
                 textcoords="offset points", ha="right", fontsize=15, color=MUTED)
-    ax.annotate("A estimada", (b_target, final), xytext=(-14, 17),
+    ax.annotate("Saldo estimado", (consumo_target, final), xytext=(-14, 17),
                 textcoords="offset points", ha="right", fontsize=15, color=ACCENT)
     ax.set_xlim(0, 110)
     ax.set_ylim(20, 205)
@@ -108,7 +108,7 @@ def main():
     fig.savefig(OUT / "ridge-regresion.svg", transparent=True)
     plt.close(fig)
 
-    fig, ax = chart_axes("Valor imputado de A", "Ronda (0 = inicio con mediana)")
+    fig, ax = chart_axes("Saldo imputado (miles de $)", "Ronda (0 = relleno inicial)")
     rounds = np.arange(len(trace))
     ax.plot(rounds, trace, color=ACCENT, linewidth=2.2, marker="o", markersize=5.5)
     ax.scatter([0], [initial], s=66, edgecolors=MUTED, facecolors="white", zorder=5)
@@ -122,15 +122,22 @@ def main():
     fig.savefig(OUT / "ridge-rondas.svg", transparent=True)
     plt.close(fig)
 
+    # Matplotlib adds trailing spaces to multiline SVG paths.
+    for name in ("ridge-regresion.svg", "ridge-rondas.svg"):
+        svg = OUT / name
+        svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
+
     payload = {
         "kind": "simulated_teaching_example_not_experiment_results",
-        "description": "Dos variables simuladas; cada regresión usa la otra variable.",
+        "description": "Saldo y consumo mensual simulados, en miles de pesos. Cada fila representa un cliente en un mes y cada regresión usa la otra variable.",
         "sklearn_version": sklearn.__version__,
         "tracked_row_zero_based": row,
-        "observed_B": b_target,
+        "observed_monthly_consumption": consumo_target,
         "rounds_run": imputer.n_iter_,
-        "A_after_round_including_initial_median": trace,
-        "observed_data_A_B": [[None if np.isnan(v) else float(v) for v in r] for r in x],
+        "balance_after_round_including_initial_median": trace,
+        "columns": ["saldo", "consumo_mensual"],
+        "units": "miles de pesos",
+        "observed_data": [[None if np.isnan(v) else float(v) for v in r] for r in x],
         "actual_experiment_difference": "150 variables, 25 predictoras por variable y ronda.",
     }
     (OUT / "ridge-ejemplo.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
