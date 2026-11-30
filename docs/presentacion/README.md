@@ -1,16 +1,17 @@
 # Presentación web del experimento
 
-Versión para exposición oral en 19 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
+Versión para exposición oral en 21 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
 
 ## Uso
 
 - Flechas del teclado o de la barra inferior para avanzar y retroceder.
 - Índice para saltar a un tema; Fuentes muestra únicamente las referencias de esa diapositiva.
-- Diapositiva 6: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
-- Diapositiva 9: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
-- Diapositiva 10: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
-- Diapositiva 11: cinco extensiones FF y tabla con p ajustados.
-- Diapositiva 15: puntos de las 30 semillas reales.
+- Diapositivas 6 y 7: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
+- Diapositiva 8: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
+- Diapositiva 11: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
+- Diapositiva 12: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
+- Diapositiva 13: cinco extensiones FF y tabla con p ajustados.
+- Diapositiva 17: puntos de las 30 semillas reales.
 - En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores. El gráfico de semillas permite desplazamiento horizontal.
 - `?lectura=1` permite lectura vertical también en una computadora.
 
@@ -48,7 +49,11 @@ Los 280 y 361 árboles proceden de selecciones independientes sobre el E0 de cad
 
 ## Speech por diapositiva
 
-El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 19 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las limitaciones y no presentan experimentos pendientes como completados.
+El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 21 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las limitaciones y no presentan experimentos pendientes como completados.
+
+Las diapositivas muestran ayudas memoria para exponer sin abrir el Speech: train/validación/test, lags y deltas, definición de cada imputación, lectura de gráficos, ensambles, semillas pareadas, Wilcoxon y Holm. Los guiones completos siguen disponibles.
+
+Los detalles de E5 y E6 se contrastaron con los scripts, configuraciones y hashes de `run_identity.json` en la revisión `236b787` de AgustinBerna/experimentos-colaborativos. La selección de vecinos de Ridge se verificó en scikit-learn 1.9.1 y la inicialización y selección de donantes de miceforest en el código del paquete 6.0.5. No se publican nombres de las 25 variables de un ajuste particular: requieren el imputador entrenado, que no está en el repositorio público.
 
 ## Espacio para cámara al grabar
 

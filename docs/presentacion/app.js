@@ -14,11 +14,14 @@ const baseMethods=['E0','E1','E2','E3','E4','E5','E6','ZERO'];
 const ffMethods=['FF_IND','FF_MED_POST','FF_LIMIT2ROWS','FF_ZERO','FF_MED_PRE'];
 const repo='https://github.com/FlorRodriguez1309/experimento-imputacion-ff-cero';
 const consolidated='https://github.com/AgustinBerna/experimentos-colaborativos/tree/3dea9a76a3fdf2afeab1c5fee8fa620d4bfcce45/consolidado';
+const experimentCode='https://github.com/AgustinBerna/experimentos-colaborativos/blob/236b787';
 const deck='https://docs.google.com/presentation/d/1VafvO0apPP7rRcx2Trlw8Ni1e_sXKFbhVI6a6_HfJ68/edit';
 const sourceSets={
  overview:[[deck,'Presentación compartida'],[consolidated,'Consolidado de resultados, versión del 18/11/2026']],
  design:[[deck,'Diseño experimental de la presentación compartida'],[consolidated,'Familias, condiciones y manifiesto de fuentes'],[repo+'/blob/main/protocol.json','Protocolo de FF + cero']],
  methods:[[deck,'Métodos y bibliografía de la presentación compartida'],[consolidated,'Catálogo y correspondencia de métodos'],['https://lightgbm.readthedocs.io/en/stable/Advanced-Topics.html','LightGBM: tratamiento de valores faltantes']],
+ ridge:[[experimentCode+'/exp_01_imputacion/03_imputar_multivariada.py','E5: muestra, escalador, BayesianRidge y aplicación a cada mes'],[experimentCode+'/exp_01_imputacion/config.json','Configuración de la corrida: 60.000 filas, hasta 10 rondas y 25 variables'],[experimentCode+'/exp_02_indicadores_missing/src/fe_imputacion.py','Columnas de entrada: exclusión de etiquetas e indicadores'],['https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/impute/_iterative.py','scikit-learn 1.9.1: selección probabilística por correlación y rondas']],
+ miceforest:[[experimentCode+'/exp_01_imputacion/03_imputar_miceforest.py','E6: todo train, cinco rondas, 100 iteraciones y cinco donantes'],[experimentCode+'/exp_01_imputacion/config.json','Configuración de miceforest utilizada en la corrida'],['https://pypi.org/project/miceforest/6.0.5/','miceforest 6.0.5: versión utilizada y código del paquete'],['https://github.com/AnotherSamWilson/miceforest','miceforest: ecuaciones encadenadas y predictive mean matching']],
  metrics:[[consolidated,'Definiciones de métricas y evaluación'],[repo+'/blob/main/experiment/04_modelar_evaluar.py','Código de evaluación']],
  ff:[[repo+'/blob/main/evidencia/mica/03_imputar_extra.py','Código publicado de las variantes FF'],[repo+'/blob/main/experiment/ff_variants.py','FF + cero y ambas definiciones de mediana']],
  stats:[[consolidated,'Wilcoxon, familias de Holm y controles'],['resultados.json','Datos completos de los gráficos'],[repo+'/blob/main/analysis/verificar_presentacion.py','Verificación reproducible de 294 contrastes']],

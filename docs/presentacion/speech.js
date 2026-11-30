@@ -21,6 +21,16 @@ const speeches = {
     'Probamos ocho métodos base. E0 deja los faltantes. Media, mediana y moda los completan con un valor calculado en los datos de entrenamiento. Forward fill usa el último valor conocido del mismo cliente.',
     'También probamos dos métodos que usan otras variables para estimar lo que falta: Ridge iterativo y miceforest. Finalmente, probamos completar directamente con cero. La idea es comparar alternativas sencillas y más elaboradas bajo la misma configuración de cada experimento.'
   ],
+  ridge: [
+    'Ridge iterativo completa una variable usando relaciones lineales con otras variables del mismo registro. En nuestra corrida recibió las 150 variables base, sin las etiquetas de baja y sin los indicadores de ausencia. Los lags y deltas se construyen después.',
+    'Para aprender tomamos una muestra de hasta 60.000 filas de marzo a agosto. Primero estandarizamos las variables y rellenamos provisionalmente con medianas. Para cada variable y ronda, el imputador elige 25 de las otras variables, con mayor probabilidad para las más correlacionadas. BayesianRidge aprende usando las filas donde la variable a estimar está observada.',
+    'El proceso actualiza los faltantes y se repite durante un máximo de diez rondas. Guardamos dos objetos: el escalador, que conserva los promedios y desvíos para transformar las unidades, y el imputador, que conserva los modelos entrenados. En octubre aplicamos esos mismos objetos, volvemos a las unidades originales y reemplazamos solamente los faltantes.'
+  ],
+  miceforest: [
+    'miceforest también completa variables por turnos, pero usa modelos LightGBM que pueden aprender relaciones no lineales e interacciones. En esta corrida usamos todo el entrenamiento de marzo a agosto, sin las etiquetas de baja. El proceso comienza rellenando los faltantes con valores observados sorteados.',
+    'Para cada variable, los árboles aprenden con las filas que tienen un valor observado. Al completar un faltante, se buscan cinco donantes cuyas predicciones para esa variable sean parecidas. Se elige uno de esos cinco al azar y se copia su valor observado. Por eso el resultado imputado proviene de un dato real del entrenamiento.',
+    'Hicimos cinco rondas, con cien iteraciones de boosting por variable y ronda. Guardamos los modelos y los donantes para completar octubre sin volver a entrenar. Aunque MICE puede generar múltiples datasets, nuestra corrida generó uno solo por método. Las treinta semillas que comparamos después son del LightGBM que predice las bajas.'
+  ],
   'forward-fill': [
     'Este es un ejemplo inventado para mostrar cómo funciona, con una variable de un cliente a lo largo de varios meses. En la vista original hay valores conocidos y espacios vacíos.',
     'Si seleccionamos Forward fill, cada espacio toma el último valor conocido de ese cliente. El primer faltante sigue vacío porque todavía no hay historia. Al seleccionar FF más cero, completamos ese faltante residual con cero. Por eso FF más cero es distinto de poner cero directamente en todos los faltantes.'

@@ -34,3 +34,50 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
  body:not(.read-mode) .reveal{position:absolute;left:var(--camera-gutter);right:0;width:auto}
  body:not(.read-mode) .bottom-bar{left:calc(var(--camera-gutter) + 24px)}
 }
+
+/* Short explanations stay visible during the talk. */
+.reveal .memory-cue{font-size:24px;line-height:1.4;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
+.memory-cue b,.chart-guide b{font-weight:600;color:var(--ink)}
+.dark .memory-cue{border-color:#53584d;color:#c0c3b7}.dark .memory-cue b{color:var(--paper)}
+.reveal .chart-guide{font-size:22px;line-height:1.4;margin-bottom:18px;color:var(--muted)}
+#familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
+#metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
+#ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}
+#inferencia .inference-lead{font-size:25px;line-height:1.45}
+#inferencia .stat-flow{margin:32px 0 24px;gap:50px}
+#inferencia .stat-flow span{font-size:24px;line-height:1.4}
+#inferencia .comparison-line{padding:20px 0;font-size:24px}
+.method-detail h2{margin-bottom:22px}
+.method-detail .lead{max-width:1250px;font-size:28px}
+.method-columns{grid-template-columns:1.3fr 1fr;gap:65px;margin-top:34px}
+.method-steps{list-style:none;margin:0;padding:0;counter-reset:method-step}
+.method-steps li{position:relative;padding-left:48px;counter-increment:method-step}
+.method-steps li+li{margin-top:25px}
+.method-steps li::before{content:counter(method-step,decimal-leading-zero);position:absolute;left:0;top:5px;font-size:18px;color:var(--accent)}
+.method-steps li>b{display:block;font-size:28px;font-weight:600;margin-bottom:8px}
+.method-steps li p{font-size:25px;line-height:1.4;color:var(--muted)}
+.method-columns>.method-glossary{border-left:1px solid var(--line);padding-left:48px}
+.method-glossary h3{font-size:29px;margin-bottom:24px}
+.method-glossary p{font-size:24px;line-height:1.4;color:var(--muted);margin-bottom:24px}
+.method-glossary p b{color:var(--ink);font-weight:600}
+.method-glossary .method-definition{font-size:22px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:700px){
+ .reveal .memory-cue{font-size:18px;margin-top:25px;padding-top:18px}
+ .reveal .chart-guide{font-size:18px;margin-bottom:18px}
+ #familias .family-columns{margin-top:0}#familias .specs{margin-top:22px}
+ #metricas .editorial{margin-top:20px}#metricas .metric-word{margin:15px 0}
+ #inferencia .inference-lead{font-size:20px}
+ #inferencia .stat-flow{gap:25px;margin:28px 0}
+ #inferencia .stat-flow>div{flex:1 1 100%}
+ #inferencia .stat-flow span{font-size:19px;margin-top:8px}
+ #inferencia .comparison-line{font-size:18px}
+ .method-detail .lead{font-size:21px}
+ .method-columns{grid-template-columns:1fr;gap:28px;margin-top:28px}
+ .method-steps li{padding-left:34px}
+ .method-steps li::before{font-size:15px}
+ .method-steps li>b{font-size:23px}
+ .method-steps li p,.method-glossary p{font-size:20px}
+ .method-columns>.method-glossary{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}
+ .method-glossary h3{font-size:24px;margin-bottom:20px}
+ .method-glossary .method-definition{font-size:18px}
+}
