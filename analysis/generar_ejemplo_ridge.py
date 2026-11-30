@@ -87,17 +87,17 @@ def main():
     predicted = model.predict(((consumo_grid - scaler.mean_[1]) / scaler.scale_[1])[:, None])
     saldo_grid = predicted * scaler.scale_[0] + scaler.mean_[0]
 
-    fig, ax = chart_axes("Saldo (miles de $)", "Consumo mensual (miles de $)")
+    fig, ax = chart_axes("Saldo (miles de $)", "Consumo mensual conocido (miles de $)")
     ax.scatter(x[complete, 1], x[complete, 0], s=28, color=MUTED, alpha=.7,
-               label="Consumo y saldo observados", zorder=3)
+               label="Registros con ambos datos", zorder=3)
     ax.plot(consumo_grid, saldo_grid, color=ACCENT, linewidth=2.2, label="Regresión final")
     ax.scatter([consumo_target], [initial], s=72, edgecolors=MUTED, facecolors="white", zorder=5)
     ax.scatter([consumo_target], [final], s=82, color=ACCENT, marker="D", zorder=5)
     ax.annotate("", xy=(consumo_target, final - 6), xytext=(consumo_target, initial + 6),
                 arrowprops={"arrowstyle": "->", "color": ACCENT, "lw": 1.6})
-    ax.annotate("Mediana: solo al inicio", (consumo_target, initial), xytext=(-15, -23),
+    ax.annotate("Saldo inicial: mediana", (consumo_target, initial), xytext=(-15, -23),
                 textcoords="offset points", ha="right", fontsize=15, color=MUTED)
-    ax.annotate("Saldo estimado", (consumo_target, final), xytext=(-14, 17),
+    ax.annotate(f"Saldo estimado: {final:.1f}".replace(".", ","), (consumo_target, final), xytext=(-14, 17),
                 textcoords="offset points", ha="right", fontsize=15, color=ACCENT)
     ax.set_xlim(0, 110)
     ax.set_ylim(20, 205)

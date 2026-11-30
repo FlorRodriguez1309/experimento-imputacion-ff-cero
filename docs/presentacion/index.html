@@ -6,7 +6,7 @@
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
 <link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-nombres-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-nombres-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-saldo-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -52,12 +52,12 @@
  </div>
  <div class="ridge-key"><div><h3>Regularización</h3><p>Penaliza pesos muy grandes (cuánto influye cada variable) para no ajustar tanto al ruido de train.</p></div><div><h3>Qué guardamos</h3><p><b>Escalador:</b> promedios y desvíos de train.<br><b>Imputador:</b> regresiones y variables de cada paso.</p></div><div><h3>Aplicación a octubre</h3><p>Reutilizamos el escalador y toda la secuencia aprendida, sin volver a entrenar.</p></div></div>
 </section>
-<section id="ridge-ejemplo" data-title="Ridge: un faltante entre rondas" data-source="ridge-example" class="method-detail">
- <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Cómo se estima un faltante</h2>
- <p class="lead">Ejemplo con saldo y consumo mensual, en miles de pesos. En la corrida usamos 25 predictoras por variable.</p>
+<section id="ridge-ejemplo" data-title="Ridge: estimar el saldo faltante" data-source="ridge-example" class="method-detail">
+ <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Estimamos el saldo faltante</h2>
+ <p class="lead">Para un registro: <b>consumo conocido = 91,3 → saldo faltante = ?</b><br>Ejemplo con dos variables, en miles de pesos.</p>
  <div class="ridge-example-grid">
-  <figure><h3>La regresión usa lo observado</h3><img src="assets/ridge-regresion.svg?v=nombres-20261130" width="660" height="425" alt="Cada punto gris es el par consumo mensual y saldo observado de un cliente en un mes, en datos simulados. Otro registro tiene consumo conocido de 91,3 y saldo faltante: el círculo lo inicia con la mediana de train y el rombo naranja muestra su saldo estimado."><figcaption><b>Cada punto gris:</b> consumo y saldo conocidos de un cliente en un mes. <b>Rombo naranja:</b> saldo estimado para otro registro.</figcaption></figure>
-  <figure><h3>Ese saldo cambia entre rondas</h3><img src="assets/ridge-rondas.svg?v=nombres-20261130" width="660" height="425" alt="El mismo saldo faltante comienza una sola vez en la mediana 101,1. Tras las rondas 1 a 4 vale 157,6; 161,4; 161,5 y 161,5. Cada ronda parte de los valores actualizados, sin reiniciar con la mediana. Se conserva la estimación de la ronda 4."><figcaption>Seguimos ese registro: consumo conocido (<b>91,3</b>) y saldo faltante. Cada ronda usa lo actualizado antes; <b>queda el último valor.</b></figcaption></figure>
+  <figure><h3>Usamos el consumo para estimar saldo</h3><img src="assets/ridge-regresion.svg?v=saldo-20261130" width="660" height="425" alt="Cada punto gris es otro registro de cliente y mes con consumo y saldo conocidos. El círculo vacío y el rombo naranja corresponden al mismo registro incompleto: consumo conocido de 91,3 y saldo faltante. El círculo muestra su saldo inicial de 101,1 y el rombo, su saldo estimado de 161,5."><figcaption><b>Grises:</b> otros registros con ambos datos conocidos.<br><b>Círculo y rombo:</b> el mismo registro incompleto, con el saldo inicial y el saldo estimado.</figcaption></figure>
+  <figure><h3>Seguimos ese mismo saldo faltante</h3><img src="assets/ridge-rondas.svg?v=saldo-20261130" width="660" height="425" alt="El saldo del registro incompleto comienza una sola vez en la mediana 101,1. Tras las rondas 1 a 4 vale 157,6; 161,4; 161,5 y 161,5. Su consumo conocido sigue siendo 91,3 durante todo el proceso. Queda el saldo estimado de la ronda 4."><figcaption>Su <b>consumo sigue en 91,3</b> durante todo el proceso. Lo que cambia es el <b>saldo estimado</b>; queda el último valor: <b>161,5</b>.</figcaption></figure>
  </div>
  <p class="memory-cue"><b>Mediana de train → una sola vez al iniciar.</b> Después usamos las estimaciones actualizadas, sin reiniciar con la mediana. Este ejemplo se detuvo tras 4 rondas.</p>
 </section>
