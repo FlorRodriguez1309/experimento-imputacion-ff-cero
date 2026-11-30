@@ -59,6 +59,10 @@ body:not(.read-mode) #ensambles .chart{height:370px}
 #ensambles .takeaway{font-size:24px;line-height:1.35;font-weight:400;letter-spacing:0;margin-top:18px}
 #ensambles .takeaway b{font-weight:650}
 @media(max-width:700px){#ensambles .takeaway{font-size:20px}}
+body:not(.read-mode) #variantes .chart{height:350px}
+#variantes .takeaway{font-size:24px;line-height:1.35;font-weight:400;letter-spacing:0;margin-top:18px}
+#variantes .takeaway b{font-weight:650}
+@media(max-width:700px){#variantes .takeaway{font-size:20px}}
 #familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
 #ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}

@@ -100,7 +100,12 @@ function renderEnsemble(){
  $('#ensemble-takeaway').innerHTML=`<b>${fam} · ${isGain?'Ganancia':'AUC'}:</b> ${escapeHTML(ensembleInterpretation(fam,ensembleMetric))}`;
  markButtons('data-ensemble-family',fam);markButtons('data-ensemble-metric',ensembleMetric);
 }
-function renderFF(){const rows=ffMethods.map(m=>{const t=test('EXP1',m,'E4','gain_at_n_fijo');return{family:'EXP1',method:m,value:t.delta_mean/1e6,p:t.p_holm,kind:'gain-delta',reference:'E4'};});$('#ff-chart').innerHTML=chartSVG(rows,{domain:[-1.25,1.5],ticks:[-1,-.5,0,.5,1,1.5],format:v=>signed(v),caption:'EXP1: diferencia de ganancia media de cinco extensiones frente a forward fill',pvalues:true,plotHeight:340});}
+function renderFF(){
+ const rows=ffMethods.map(m=>{const t=test('EXP1',m,'E4','gain_at_n_fijo');return{family:'EXP1',method:m,value:t.delta_mean/1e6,p:t.p_holm,kind:'gain-delta',reference:'E4'};});
+ $('#ff-chart').innerHTML=chartSVG(rows,{domain:[-1.25,1.5],ticks:[-1,-.5,0,.5,1,1.5],format:v=>signed(v),caption:'EXP1: diferencia de ganancia media de cinco variantes frente a Forward fill solo',pvalues:true,plotHeight:340});
+ const medianDelta=test('EXP1','FF_MED_POST','E4','gain_at_n_fijo').delta_mean/1e6;
+ $('#ff-takeaway').innerHTML=`<b>Interpretación:</b> FF + mediana posterior muestra la mayor mejora media (+$${fmt(medianDelta)} millones), pero <b>ninguna variante mejora significativamente la ganancia</b> frente a Forward fill solo.`;
+}
 function renderSeeds(){const methods=['E0','E4','FF_ZERO','FF_MED_POST'];const left=275,right=1120,top=60,bottom=300,x=v=>left+(v-280)/24*(right-left);let svg='<svg viewBox="0 0 1200 380" role="img" aria-label="Ganancia de 30 semillas por método en EXP1, escala 280 a 304 millones de pesos"><title>Variabilidad de ganancia de 30 semillas</title>';
  [280,286,292,298,304].forEach(v=>svg+=`<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="20" y2="${bottom+10}"/><text class="axis" x="${x(v)}" y="${bottom+45}" text-anchor="middle">${v}</text>`);
  methods.forEach((m,i)=>{const y=top+i*70;svg+=`<text x="0" y="${y+5}">${labels[m]}</text>`;const rows=data.seeds.filter(r=>r.family==='EXP1'&&r.method===m).sort((a,b)=>a.seed-b.seed);rows.forEach((r,k)=>{const val=r.gain_at_n_fijo/1e6;svg+=`<circle cx="${x(val)}" cy="${y+((k%7)-3)*4}" r="4.3" fill="#81917c" fill-opacity=".7"><title>Semilla ${r.seed}: ${fmt(val)} M$</title></circle>`;});svg+=`<circle cx="${x(summary('EXP1',m).gain_mean/1e6)}" cy="${y}" r="7.5" fill="#d54a2e" stroke="${getComputedStyle(document.body).getPropertyValue('--paper')}" stroke-width="2"><title>Media: ${fmt(summary('EXP1',m).gain_mean/1e6)} M$</title></circle>`;});$('#seed-chart').innerHTML=svg+'</svg>';}
