@@ -67,7 +67,7 @@ const speeches = {
     'La columna de la derecha muestra el p ajustado por Holm. Lo usamos para interpretar la evidencia de las comparaciones pareadas. Un resultado no significativo no demuestra que los métodos sean iguales.'
   ],
   ensambles: [
-    'Ahora mostramos otra evaluación: el ensamble. Para cada cliente promediamos las predicciones de los 30 modelos y armamos un único ranking. Calculamos el AUC y la ganancia de ese ranking.',
+    'Ahora mostramos otra evaluación: el ensamble. Dentro de cada método promediamos las probabilidades de los 30 modelos para cada cliente y armamos un único ranking. Hay un ensamble por método: no mezclamos Ridge, mediana y los demás. Calculamos el AUC y la ganancia de ese ranking.',
     'Por eso la ganancia del ensamble puede ser distinta del promedio de las ganancias individuales. Con los controles podemos cambiar de experimento y de métrica. Las diferencias del gráfico son descriptivas: los tests por semilla que mostramos antes no prueban diferencias entre estos ensambles.'
   ],
   variantes: [

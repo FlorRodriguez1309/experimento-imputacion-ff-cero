@@ -46,9 +46,7 @@ $('#speech-button').addEventListener('click',()=>{
   if(slide.id==='ganancia') paragraphs.push(chartFamily==='EXP1'
     ? 'Ahora está seleccionado EXP1. Ridge queda por encima de la referencia, pero esa mejora no es concluyente con el ajuste actual. miceforest muestra una reducción de ganancia con evidencia en el contraste.'
     : 'Ahora está seleccionado EXP2. Ridge muestra una diferencia media de unos 5,17 millones de pesos a favor, con evidencia después del ajuste de Holm.');
-  if(slide.id==='ensambles') paragraphs.push('Ahora vemos '+ensembleFamily+' y '+(ensembleMetric==='gain'
-    ? 'la ganancia. Entre estos ocho métodos base, Ridge tiene la mayor ganancia observada.'
-    : 'el AUC. Entre estos ocho métodos base, '+(ensembleFamily==='EXP1'?'Ridge tiene el mayor AUC observado.':'ceros directos tiene el mayor AUC observado.')));
+  if(slide.id==='ensambles') paragraphs.push('Ahora vemos '+ensembleFamily+' y '+(ensembleMetric==='gain'?'la ganancia. ':'el AUC. ')+ensembleInterpretation(ensembleFamily,ensembleMetric));
   showDialog('Speech · '+String(active+1).padStart(2,'0')+' · '+slide.dataset.title,
     '<div class="speech-copy">'+paragraphs.map(p=>'<p>'+escapeHTML(p)+'</p>').join('')+'</div>');
 });
@@ -86,7 +84,22 @@ function renderGain(){
  $('#gain-takeaway').textContent=fam==='EXP1'?'EXP1: Ridge +1,76 M$ (p=0,421). miceforest −5,21 M$ (p≈0,000236).':'EXP2: Ridge +5,17 M$ frente a NaN (p Holm≈0,000117).';
  markButtons('data-family-chart',fam);
 }
-function renderEnsemble(){const fam=ensembleFamily,isGain=ensembleMetric==='gain';const rows=baseMethods.map(m=>{const s=summary(fam,m);return{family:fam,method:m,value:isGain?s.gain_ensemble/1e6:s.auc_ensemble,kind:isGain?'ensemble-gain':'ensemble-auc'};}).sort((a,b)=>b.value-a.value);$('#ensemble-chart').innerHTML=chartSVG(rows,{domain:isGain?[284,300]:[.9358,.9387],ticks:isGain?[285,290,295,300]:[.936,.937,.938],zero:-Infinity,format:v=>fmt(v,isGain?2:6),caption:`${fam}: ${isGain?'ganancia (M$)':'AUC'} del ensamble de 30 semillas`});$('#ensemble-takeaway').textContent=`${fam} · ${isGain?'Ganancia en millones de pesos':'AUC binaria'} · N=${fmt(data.families[fam].n,0)}. ${isGain?'Mayor ganancia entre métodos base: Ridge.':fam==='EXP1'?'Mayor AUC entre métodos base: Ridge.':'Mayor AUC entre métodos base: ceros directos.'}`;markButtons('data-ensemble-family',fam);markButtons('data-ensemble-metric',ensembleMetric);}
+function ensembleInterpretation(fam,metric){
+ const ridge=summary(fam,'E5'),nan=summary(fam,'E0'),zero=summary(fam,'ZERO');
+ if(metric==='gain') return `Ridge obtiene la mayor ganancia observada: $${fmt(ridge.gain_ensemble/1e6)} millones, $${fmt((ridge.gain_ensemble-nan.gain_ensemble)/1e6)} millones más que NaN, con ${fmt(data.families[fam].n,0)} contactos. `+(fam==='EXP1'
+   ? 'Mediana y Forward fill comparten el segundo lugar.'
+   : 'miceforest queda por debajo de NaN.');
+ return fam==='EXP1'
+   ? `Ridge tiene el AUC más alto (${fmt(ridge.auc_ensemble,6)}), apenas por encima de ceros directos (${fmt(zero.auc_ensemble,6)}). En este experimento, Ridge también encabeza la ganancia.`
+   : `Ceros directos lidera el AUC (${fmt(zero.auc_ensemble,6)}), apenas por encima de Ridge (${fmt(ridge.auc_ensemble,6)}). Ridge obtiene mayor ganancia: mayor AUC no implica mayor ganancia.`;
+}
+function renderEnsemble(){
+ const fam=ensembleFamily,isGain=ensembleMetric==='gain';
+ const rows=baseMethods.map(m=>{const s=summary(fam,m);return{family:fam,method:m,value:isGain?s.gain_ensemble/1e6:s.auc_ensemble,kind:isGain?'ensemble-gain':'ensemble-auc'};}).sort((a,b)=>b.value-a.value);
+ $('#ensemble-chart').innerHTML=chartSVG(rows,{domain:isGain?[284,300]:[.9358,.9387],ticks:isGain?[285,290,295,300]:[.936,.937,.938],zero:-Infinity,format:v=>fmt(v,isGain?2:6),caption:`${fam}: ${isGain?'ganancia (M$)':'AUC'} del ensamble de 30 semillas`});
+ $('#ensemble-takeaway').innerHTML=`<b>${fam} · ${isGain?'Ganancia':'AUC'}:</b> ${escapeHTML(ensembleInterpretation(fam,ensembleMetric))}`;
+ markButtons('data-ensemble-family',fam);markButtons('data-ensemble-metric',ensembleMetric);
+}
 function renderFF(){const rows=ffMethods.map(m=>{const t=test('EXP1',m,'E4','gain_at_n_fijo');return{family:'EXP1',method:m,value:t.delta_mean/1e6,p:t.p_holm,kind:'gain-delta',reference:'E4'};});$('#ff-chart').innerHTML=chartSVG(rows,{domain:[-1.25,1.5],ticks:[-1,-.5,0,.5,1,1.5],format:v=>signed(v),caption:'EXP1: diferencia de ganancia media de cinco extensiones frente a forward fill',pvalues:true,plotHeight:340});}
 function renderSeeds(){const methods=['E0','E4','FF_ZERO','FF_MED_POST'];const left=275,right=1120,top=60,bottom=300,x=v=>left+(v-280)/24*(right-left);let svg='<svg viewBox="0 0 1200 380" role="img" aria-label="Ganancia de 30 semillas por método en EXP1, escala 280 a 304 millones de pesos"><title>Variabilidad de ganancia de 30 semillas</title>';
  [280,286,292,298,304].forEach(v=>svg+=`<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="20" y2="${bottom+10}"/><text class="axis" x="${x(v)}" y="${bottom+45}" text-anchor="middle">${v}</text>`);
