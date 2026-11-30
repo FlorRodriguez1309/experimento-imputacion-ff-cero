@@ -6,9 +6,9 @@ Versión para exposición oral en 22 diapositivas. Sitio estático servido por G
 
 - Flechas del teclado o de la barra inferior para avanzar y retroceder.
 - Índice para saltar a un tema; Fuentes muestra únicamente las referencias de esa diapositiva.
-- Diapositivas 6 y 8: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
-- Diapositiva 7: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
-- Diapositiva 9: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
+- Diapositiva 6: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
+- Diapositivas 7 y 9: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
+- Diapositiva 8: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
 - Diapositiva 12: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
 - Diapositiva 13: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
 - Diapositiva 14: cinco extensiones FF y tabla con p ajustados.

@@ -40,6 +40,13 @@
  <div class="method-list"><div><span>E0</span><b>NaN nativo</b><small>Conserva el faltante para que LightGBM lo trate.</small></div><div><span>E4</span><b>Forward fill</b><small>Copia el último valor observado del mismo cliente.</small></div><div><span>E1</span><b>Media</b><small>Completa con el promedio de esa variable en train.</small></div><div><span>E5</span><b>Ridge iterativo</b><small>Regresiones lineales estiman una variable con otras.</small></div><div><span>E2</span><b>Mediana</b><small>Usa el valor central de los observados en train.</small></div><div><span>E6</span><b>miceforest</b><small>Árboles y donantes de train completan los faltantes.</small></div><div><span>E3</span><b>Moda</b><small>Usa el valor más frecuente de esa variable en train.</small></div><div><span>E7</span><b>Ceros directos</b><small>Pone 0 en cada faltante base, sin buscar historia.</small></div></div>
  <p class="memory-cue">La imputación se hace sobre las variables base. Luego calculamos lags y deltas y entrenamos LightGBM para predecir bajas.</p>
 </section>
+<section id="forward-fill" data-title="Forward fill en acción" data-source="ff">
+ <p class="eyebrow">03 / MÉTODOS</p><h2>Primero, la historia<br>del mismo cliente</h2>
+ <div class="demo-toolbar"><span>Ejemplo ilustrativo</span><div class="segmented" role="group" aria-label="Paso de imputación"><button data-demo="0" aria-pressed="true">Original</button><button data-demo="1" aria-pressed="false">Forward fill</button><button data-demo="2" aria-pressed="false">FF + cero</button></div></div>
+ <div id="ff-demo" class="ff-demo" aria-live="polite"></div><p id="ff-explanation" class="demo-explanation"></p>
+ <p class="memory-cue"><b>FF:</b> arrastrar el último dato. <b>FF + cero:</b> poner 0 solo donde todavía falta un valor.</p>
+ <p class="bottom-note">Otras extensiones: indicadores, mediana previa, mediana posterior y límite de dos filas.</p>
+</section>
 <section id="ridge" data-title="Ridge iterativo, paso a paso" data-source="ridge" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E5</p><h2>Ridge iterativo</h2>
  <p class="lead">Completa una variable, sigue con la siguiente y vuelve a recorrerlas usando los valores actualizados.</p>
@@ -74,13 +81,6 @@
   <p class="method-definition">Guardamos modelos y donantes para completar octubre sin volver a entrenar.</p>
  </div></div>
  <p class="bottom-note">MICE: imputación por ecuaciones encadenadas. En esta corrida generamos un solo dataset imputado por método. Las 30 semillas corresponden al predictor final.</p>
-</section>
-<section id="forward-fill" data-title="Forward fill en acción" data-source="ff">
- <p class="eyebrow">03 / MÉTODOS</p><h2>Primero, la historia<br>del mismo cliente</h2>
- <div class="demo-toolbar"><span>Ejemplo ilustrativo</span><div class="segmented" role="group" aria-label="Paso de imputación"><button data-demo="0" aria-pressed="true">Original</button><button data-demo="1" aria-pressed="false">Forward fill</button><button data-demo="2" aria-pressed="false">FF + cero</button></div></div>
- <div id="ff-demo" class="ff-demo" aria-live="polite"></div><p id="ff-explanation" class="demo-explanation"></p>
- <p class="memory-cue"><b>FF:</b> arrastrar el último dato. <b>FF + cero:</b> poner 0 solo donde todavía falta un valor.</p>
- <p class="bottom-note">Otras extensiones: indicadores, mediana previa, mediana posterior y límite de dos filas.</p>
 </section>
 <section id="metricas" data-title="AUC y ganancia" data-source="metrics" class="dark">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>AUC y ganancia<br>miden cosas distintas</h2>
