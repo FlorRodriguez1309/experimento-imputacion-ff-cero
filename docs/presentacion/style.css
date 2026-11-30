@@ -36,6 +36,9 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 }
 
 /* Short explanations stay visible during the talk. */
+.native-missing{margin-top:30px;padding:18px 24px;background:var(--sand);border-left:3px solid var(--accent)}
+.reveal .native-missing h3{font-size:20px;letter-spacing:0;margin-bottom:9px}
+.reveal .native-missing p{font-size:24px;line-height:1.4;color:var(--muted)}
 .reveal .memory-cue{font-size:24px;line-height:1.4;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
 .memory-cue b,.chart-guide b{font-weight:600;color:var(--ink)}
 .dark .memory-cue{border-color:#53584d;color:#c0c3b7}.dark .memory-cue b{color:var(--paper)}
@@ -62,6 +65,10 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .method-glossary p b{color:var(--ink);font-weight:600}
 .method-glossary .method-definition{font-size:22px;padding-top:20px;border-top:1px solid var(--line)}
 @media(max-width:700px){
+ .native-missing{padding:18px;margin-top:26px}
+ .reveal .native-missing h3{font-size:18px}
+ .reveal .native-missing p{font-size:18px}
+ .native-missing br{display:none}
  .reveal .memory-cue{font-size:18px;margin-top:25px;padding-top:18px}
  .reveal .chart-guide{font-size:18px;margin-bottom:18px}
  #familias .family-columns{margin-top:0}#familias .specs{margin-top:22px}

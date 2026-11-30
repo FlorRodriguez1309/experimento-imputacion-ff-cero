@@ -21,6 +21,7 @@
 <section id="hipotesis" data-title="La pregunta y las hipótesis" data-source="methods">
  <p class="eyebrow">01 / PREGUNTA</p><h2>¿Mejora la ganancia<br>frente a NaN nativo?</h2>
  <div class="two editorial"><div><span class="large-symbol">NaN</span><h3>Ausencia informativa</h3><p>NaN representa un dato faltante.<br>LightGBM puede aprovechar esa ausencia.<br>Al rellenarla, podríamos perder la señal.</p></div><div><span class="large-symbol accent">0 / 1</span><h3>Indicadores de ausencia</h3><p>1 si faltaba el dato, 0 si estaba observado.<br>La marca conserva la ausencia original,<br>incluso después de completar el valor.</p></div></div>
+ <aside class="native-missing" aria-label="Tratamiento nativo de LightGBM"><h3>Tratamiento nativo de LightGBM</h3><p>En cada corte numérico, aprende si enviar los NaN a la rama izquierda o derecha.<br> Elige la opción que más mejora el ajuste en train y la reutiliza al predecir.</p></aside>
  <p class="bottom-note">Hipótesis a contrastar con AUC y ganancia a un número fijo de contactos.</p>
 </section>
 <section id="tiempo" data-title="Diseño temporal" data-source="design">
