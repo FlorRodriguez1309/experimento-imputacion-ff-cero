@@ -39,6 +39,12 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .native-missing{margin-top:30px;padding:18px 24px;background:var(--sand);border-left:3px solid var(--accent)}
 .reveal .native-missing h3{font-size:20px;letter-spacing:0;margin-bottom:9px}
 .reveal .native-missing p{font-size:24px;line-height:1.4;color:var(--muted)}
+#hipotesis .hypothesis-columns{gap:32px;margin-top:32px}
+#hipotesis .hypothesis-columns>div+div{border-left:1px solid var(--line);padding-left:28px}
+#hipotesis .large-symbol{font-size:76px;letter-spacing:-3px;margin-bottom:14px}
+#hipotesis .hypothesis-columns h3{font-size:28px;margin-bottom:14px}
+#hipotesis .hypothesis-columns p{font-size:25px}
+@media(max-width:700px){#hipotesis h2 br{display:none}#hipotesis .hypothesis-columns{gap:24px;margin-top:24px}#hipotesis .hypothesis-columns>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}#hipotesis .large-symbol{font-size:56px;margin-bottom:8px}#hipotesis .hypothesis-columns h3{font-size:24px}#hipotesis .hypothesis-columns p{font-size:20px}}
 .reveal .memory-cue{font-size:24px;line-height:1.4;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
 .memory-cue b,.chart-guide b{font-weight:600;color:var(--ink)}
 .dark .memory-cue{border-color:#53584d;color:#c0c3b7}.dark .memory-cue b{color:var(--paper)}

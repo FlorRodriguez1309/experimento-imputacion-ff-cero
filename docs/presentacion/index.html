@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=sin-metricas-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=sin-metricas-20261130"></script><script defer src="app.js?v=sin-metricas-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=hipotesis-imputacion-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=hipotesis-imputacion-20261130"></script><script defer src="app.js?v=hipotesis-imputacion-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -19,10 +19,10 @@
  <button class="start" data-go="hipotesis">Explorar el experimento <span aria-hidden="true">↗</span></button>
 </section>
 <section id="hipotesis" data-title="La pregunta y las hipótesis" data-source="methods">
- <p class="eyebrow">01 / PREGUNTA</p><h2>¿Mejora la ganancia<br>frente a NaN nativo?</h2>
- <div class="two editorial"><div><span class="large-symbol">NaN</span><h3>Ausencia informativa</h3><p>NaN representa un dato faltante.<br>LightGBM puede aprovechar esa ausencia.<br>Al rellenarla, podríamos perder la señal.</p></div><div><span class="large-symbol accent">0 / 1</span><h3>Indicadores de ausencia</h3><p>1 si faltaba el dato, 0 si estaba observado.<br>La marca conserva la ausencia original,<br>incluso después de completar el valor.</p></div></div>
+ <p class="eyebrow">01 / PREGUNTA</p><h2>¿Imputar los faltantes mejora<br> la ganancia frente a dejarlos como NaN?</h2>
+ <div class="three editorial hypothesis-columns"><div><span class="large-symbol">NaN</span><h3>NaN nativo</h3><p>Dejamos el dato faltante. LightGBM lo trata directamente y puede aprovechar esa ausencia.</p></div><div><span class="large-symbol accent">Valor</span><h3 class="accent">Imputación</h3><p>Completamos el dato con un valor: media, mediana, FF, Ridge o miceforest, entre otros métodos.</p></div><div><span class="large-symbol">0 / 1</span><h3>Indicadores de ausencia</h3><p>1 si faltaba el dato; 0 si estaba observado. La marca conserva esa información incluso después de imputarlo.</p></div></div>
  <aside class="native-missing" aria-label="Tratamiento nativo de LightGBM"><h3>Tratamiento nativo de LightGBM</h3><p>En cada corte numérico, aprende si enviar los NaN a la rama izquierda o derecha.<br> Elige la opción que más mejora el ajuste en train y la reutiliza al predecir.</p></aside>
- <p class="bottom-note">Hipótesis a contrastar con AUC y ganancia a un número fijo de contactos.</p>
+ <p class="bottom-note"><b>Probamos los métodos principales con y sin indicadores de ausencia.</b><br>Comparamos AUC y ganancia a un número fijo de contactos.</p>
 </section>
 <section id="tiempo" data-title="Diseño temporal" data-source="design">
  <p class="eyebrow">02 / DISEÑO · 2019</p><h2>Selección y<br>entrenamiento final</h2>

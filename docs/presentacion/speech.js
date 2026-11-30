@@ -6,8 +6,9 @@ const speeches = {
     'Comparamos distintas alternativas en LightGBM. Nos interesó tanto la calidad de las predicciones como la ganancia de una campaña. Vamos a mostrar qué probamos, qué resultados encontramos y hasta dónde podemos interpretarlos.'
   ],
   hipotesis: [
-    'Nuestra referencia es el modelo sin imputación: dejamos los datos faltantes tal como están y LightGBM los trata de manera nativa. Queremos saber si completarlos mejora la ganancia.',
-    'La hipótesis es que la ausencia de un dato puede contener información. Si lo rellenamos, podríamos perder parte de esa señal. Por eso también probamos indicadores: una variable que marca con uno si el dato faltaba y con cero si estaba presente. Que ayuden es algo que tenemos que comprobar.'
+    'La pregunta principal es si imputar los faltantes mejora la ganancia frente a dejarlos como NaN. Nuestra referencia es el modelo sin imputación: dejamos los datos faltantes tal como están y LightGBM los trata de manera nativa.',
+    'Imputar significa completar el faltante con un valor. Probamos alternativas simples, como media, mediana, moda o cero; Forward fill usa la historia del cliente; Ridge y miceforest usan otras variables. Más adelante explicamos cada método.',
+    'La ausencia de un dato puede contener información. Si lo rellenamos, podríamos perder parte de esa señal. Por eso también probamos indicadores: una variable que marca con uno si el dato faltaba y con cero si estaba presente. Son información adicional que se puede conservar junto al valor imputado. Los ocho métodos principales, incluido NaN, se evaluaron con y sin esas marcas, en EXP2 y EXP1 respectivamente. Cada experimento tiene su propia configuración, por lo que esa comparación no aísla por sí sola el efecto de los indicadores.'
   ],
   tiempo: [
     'Hay dos etapas distintas. En la selección original usamos el modelo sin imputación, E0. Optuna probó 50 configuraciones entrenando con marzo a junio de 2019 y validando en agosto. Con ese E0 elegimos los parámetros, la cantidad de árboles y N, la cantidad de contactos. La corrida publicada de EXP1 reutilizó la selección guardada, sin volver a ejecutar Optuna.',
