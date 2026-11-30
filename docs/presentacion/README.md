@@ -9,14 +9,16 @@ Versión para exposición oral en 23 diapositivas. Sitio estático servido por G
 - Diapositiva 6: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
 - Diapositivas 7 y 9: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
 - Diapositiva 8: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
-- Diapositiva 12: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
-- Diapositiva 13: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
-- Diapositiva 14: definiciones visibles de las cinco variantes de Forward fill.
-- Diapositivas 15 y 16: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
-- Diapositiva 17: ganancia de las cinco variantes frente a FF solo, con su ganancia media de referencia y tabla con p ajustados.
-- Diapositiva 18: resultado de FF + cero.
-- Diapositiva 19: puntos de las 30 semillas reales.
-- En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores. El gráfico de semillas permite desplazamiento horizontal.
+- Diapositiva 11: dos evaluaciones de los mismos 30 modelos, corridas individuales y ensamble. Reemplaza el gráfico que mostraba una selección de cuatro métodos.
+- Diapositiva 12: comparación pareada por semilla, Wilcoxon y familias de Holm.
+- Diapositiva 13: primer bloque, siete alternativas principales frente a NaN, la octava referencia en la línea cero. EXP1 / EXP2, corridas individuales.
+- Diapositiva 14: los mismos ocho métodos principales, ahora evaluados como ensambles. EXP1 / EXP2 y ganancia / AUC; tabla completa a un clic.
+- Diapositiva 15: segundo bloque, definiciones de cinco métodos adicionales de EXP1 a partir de Forward fill. E4 siempre es FF solo.
+- Diapositivas 16 y 17: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
+- Diapositiva 18: ganancia de las cinco variantes frente al mismo FF solo del primer bloque, con su ganancia media de referencia y tabla con p ajustados.
+- Diapositiva 19: detalle de FF + cero, una de las cinco variantes ya comparadas.
+- Diapositivas 20 a 23: síntesis de AUC y ganancia, conclusiones, próximas pruebas y fuentes, en ese orden. La slide 22 presenta las limitaciones actuales como preguntas para nuevos experimentos.
+- En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores.
 - `?lectura=1` permite lectura vertical también en una computadora.
 
 No necesita servidor de aplicación, cuenta del visitante, ni conexiones a CDN. Incluye reveal.js 5.2.1 y su licencia MIT en `vendor/`. Los enlaces a fuentes abren sitios externos.
@@ -29,7 +31,7 @@ También se puede abrir `index.html` directamente como archivo local, conservand
 
 Contenido contrastado con la presentación compartida de Google Slides al 18/11/2026 (21 diapositivas). Se condensan las tablas, bibliografía e histórico en vistas de detalle y se mantienen las limitaciones. Las dos medianas se conservan como métodos distintos. Las comparaciones entre familias son descriptivas. El sitio no atribuye significación estadística a diferencias entre ensambles.
 
-Los p de esta presentación usan la familia ampliada del consolidado: 12 alternativas vs E0 en EXP1, 7 en EXP2 y 5 extensiones vs E4. Difieren de los informes originales del repositorio, que explicitan conjuntos de comparaciones más pequeños. La interpretación de FF + cero sigue siendo: mejora de AUC frente a E0/E4, sin evidencia concluyente de mejora de ganancia.
+Los p de esta presentación usan la familia ampliada del consolidado: 12 alternativas vs E0 en EXP1, 7 en EXP2 y 5 variantes vs E4. EXP1 incluye los ocho métodos principales más cinco variantes adicionales de FF, trece métodos en total. El gráfico del primer bloque muestra siete alternativas frente a NaN, pero conserva el ajuste publicado de doce contrastes de EXP1. Difieren de los informes originales del repositorio, que explicitan conjuntos de comparaciones más pequeños. La interpretación de FF + cero sigue siendo: mejora de AUC frente a E0/E4, sin evidencia concluyente de mejora de ganancia.
 
 La auditoría de `forward_fill(limit=2)` se documenta en `auditoria.html`. El panel tiene huecos temporales; se describe el tratamiento como **dos filas**. La evidencia de cinco variables es un contraejemplo, no un total exhaustivo de celdas.
 
@@ -60,7 +62,7 @@ Los 280 y 361 árboles proceden de selecciones independientes sobre el E0 de cad
 
 ## Speech por diapositiva
 
-El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 22 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las limitaciones y no presentan experimentos pendientes como completados.
+El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 23 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las transiciones entre los dos bloques, sus controles y sus tipos de evaluación. Las limitaciones y los experimentos pendientes siguen explícitos.
 
 Las diapositivas muestran ayudas memoria para exponer sin abrir el Speech: train/validación/test, lags y deltas, definición de cada imputación, lectura de gráficos, ensambles, semillas pareadas, Wilcoxon y Holm. Los guiones completos siguen disponibles.
 

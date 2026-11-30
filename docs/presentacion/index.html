@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ff-cero-conclusion-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ff-cero-conclusion-20261130"></script><script defer src="app.js?v=ff-cero-conclusion-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=historia-resultados-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=historia-resultados-20261130"></script><script defer src="app.js?v=historia-resultados-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -37,15 +37,16 @@
 </section>
 <section id="metodos" data-title="Ocho métodos base" data-source="methods">
  <p class="eyebrow">03 / MÉTODOS</p><h2>Ocho formas de tratar<br>los faltantes</h2>
- <div class="method-list"><div><span>E0</span><b>NaN nativo</b><small>Conserva el faltante para que LightGBM lo trate.</small></div><div><span>E4</span><b>Forward fill</b><small>Copia el último valor observado del mismo cliente.</small></div><div><span>E1</span><b>Media</b><small>Completa con el promedio de esa variable en train.</small></div><div><span>E5</span><b>Ridge iterativo</b><small>Regresiones lineales estiman una variable con otras.</small></div><div><span>E2</span><b>Mediana</b><small>Usa el valor central de los observados en train.</small></div><div><span>E6</span><b>miceforest</b><small>Árboles y donantes de train completan los faltantes.</small></div><div><span>E3</span><b>Moda</b><small>Usa el valor más frecuente de esa variable en train.</small></div><div><span>E7</span><b>Ceros directos</b><small>Pone 0 en cada faltante base, sin buscar historia.</small></div></div>
- <p class="memory-cue">La imputación se hace sobre las variables base. Luego calculamos lags y deltas y entrenamos LightGBM para predecir bajas.</p>
+ <div class="method-list"><div><span>E0</span><b>NaN nativo</b><small>Conserva el faltante para que LightGBM lo trate.</small></div><div><span>E4</span><b>Forward fill solo</b><small>Copia el último valor observado del mismo cliente.</small></div><div><span>E1</span><b>Media</b><small>Completa con el promedio de esa variable en train.</small></div><div><span>E5</span><b>Ridge iterativo</b><small>Regresiones lineales estiman una variable con otras.</small></div><div><span>E2</span><b>Mediana</b><small>Usa el valor central de los observados en train.</small></div><div><span>E6</span><b>miceforest</b><small>Árboles y donantes de train completan los faltantes.</small></div><div><span>E3</span><b>Moda</b><small>Usa el valor más frecuente de esa variable en train.</small></div><div><span>E7</span><b>Ceros directos</b><small>Pone 0 en cada faltante base, sin buscar historia.</small></div></div>
+ <p class="memory-cue"><b>Primero:</b> estos ocho métodos en EXP1 y EXP2.<br><b>Después:</b> cinco variantes adicionales de FF, solo en EXP1.</p>
+ <p class="bottom-note">Imputamos las variables base, construimos lags y deltas y entrenamos LightGBM. E4 siempre significa Forward fill solo.</p>
 </section>
 <section id="forward-fill" data-title="Forward fill en acción" data-source="ff">
  <p class="eyebrow">03 / MÉTODOS</p><h2>Primero, la historia<br>del mismo cliente</h2>
  <div class="demo-toolbar"><span>Ejemplo ilustrativo</span><div class="segmented" role="group" aria-label="Paso de imputación"><button data-demo="0" aria-pressed="true">Original</button><button data-demo="1" aria-pressed="false">Forward fill</button><button data-demo="2" aria-pressed="false">FF + cero</button></div></div>
  <div id="ff-demo" class="ff-demo" aria-live="polite"></div><p id="ff-explanation" class="demo-explanation"></p>
- <p class="memory-cue"><b>FF:</b> arrastrar el último dato. <b>FF + cero:</b> poner 0 solo donde todavía falta un valor.</p>
- <p class="bottom-note">Otras variantes de Forward fill: indicadores, mediana previa, mediana posterior y límite de dos filas.</p>
+ <p class="memory-cue"><b>E4 = FF solo:</b> arrastra el último dato y deja NaN donde no hay historia.<br><b>FF + cero:</b> una variante adicional que completa esos NaN con 0.</p>
+ <p class="bottom-note">Primero comparamos los ocho métodos principales. Más adelante evaluamos FF + cero y otras cuatro variantes frente a FF solo.</p>
 </section>
 <section id="ridge" data-title="Ridge iterativo, paso a paso" data-source="ridge" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E5</p>
@@ -111,34 +112,45 @@
  <p class="memory-cue"><b>Por contacto:</b> BAJA+2 aporta $1.072.500. Cualquier otro contacto cuesta $27.500.</p>
  <p class="bottom-note">Mejorar el ranking puede aumentar el AUC sin encontrar más BAJA+2 entre los clientes contactados. N es la cantidad fija de contactos.</p>
 </section>
+<section id="semillas" data-title="30 modelos, dos formas de evaluar" data-source="metrics">
+ <p class="eyebrow">04 / EVALUACIÓN</p><h2>30 modelos, dos formas de evaluar</h2>
+ <p class="lead">Por cada método entrenamos 30 modelos con los mismos datos y distintas semillas. Sus resultados pueden variar.</p>
+ <div class="two evaluation-paths">
+  <div><h3>Corridas individuales</h3><ol><li>Calculamos AUC y ganancia de <b>cada modelo</b>.</li><li>Comparamos métodos usando <b>la misma semilla</b>.</li><li>Resumimos 30 resultados y aplicamos <b>Wilcoxon + Holm</b>.</li></ol><p class="evaluation-output">30 evaluaciones por método</p></div>
+  <div><h3>Ensamble</h3><ol><li>Para cada cliente, <b>promediamos las 30 probabilidades</b>.</li><li>Armamos <b>un único ranking</b> de clientes.</li><li>Calculamos AUC y ganancia <b>una sola vez</b>.</li></ol><p class="evaluation-output">1 evaluación por método</p></div>
+ </div>
+ <p class="takeaway">La ganancia del ensamble puede diferir de la ganancia media de las 30 corridas.</p>
+ <p class="bottom-note">Usamos los mismos 30 modelos en ambas evaluaciones. Cada ensamble combina corridas de un mismo método.</p>
+</section>
 <section id="inferencia" data-title="Cómo contrastamos" data-source="stats">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>30 semillas pareadas</h2>
  <p class="lead inference-lead"><b>30 corridas por método.</b> Cambiamos la semilla en cada corrida.</p>
  <p class="lead inference-lead"><b>Comparación pareada.</b> Usamos la misma lista de semillas para todos los métodos. Comparamos las corridas con la misma semilla y obtenemos <b>30 diferencias emparejadas</b>.</p>
  <div class="stat-flow"><div><b>Wilcoxon</b><span>Considera la dirección y el tamaño relativo de las diferencias, no solo cuántas veces gana cada método.</span><span><strong>Bilateral:</strong> puede detectar mejoras o empeoramientos.</span></div><div><b>Holm</b><span>Ajusta los valores p al comparar varios métodos. Así controla el riesgo de declarar diferencias significativas por azar.</span></div><div><b>Significancia</b><span>Miramos el <strong>p ajustado por Holm</strong>.</span><span><strong>Menor que 0,05:</strong> significativo.<br><strong>0,05 o más:</strong> no significativo.</span></div></div>
  <div class="inference-comparisons"><h3>Comparaciones que incluye cada ajuste de Holm</h3>
-  <div class="comparison-line"><b>Contra NaN</b><span>Cada alternativa frente al modelo sin imputar:<br><strong>12 comparaciones en EXP1 y 7 en EXP2.</strong></span></div>
-  <div class="comparison-line"><b>Contra forward fill</b><span>Cada variante frente a forward fill solo:<br><strong>5 comparaciones en EXP1.</strong></span></div>
+  <div class="comparison-line"><b>Contra NaN</b><span><strong>EXP1: 12</strong> (7 alternativas + 5 variantes de FF).<br><strong>EXP2: 7</strong> (las alternativas principales).</span></div>
+  <div class="comparison-line"><b>Contra FF solo (E4)</b><span><strong>EXP1: 5</strong> (las cinco variantes adicionales).</span></div>
  </div>
  <p class="bottom-note">Las semillas comparten clientes y mes. Los contrastes no prueban diferencias entre ensambles ni generalización temporal.</p>
 </section>
-<section id="ganancia" data-title="Ganancia por semilla" data-source="stats" class="chart-slide">
- <p class="eyebrow">05 / RESULTADOS</p><h2>Ganancia frente a NaN</h2>
- <div class="chart-toolbar"><p>Diferencia media por semilla · millones de pesos</p><div class="segmented" role="group" aria-label="Experimento para ganancia"><button data-family-chart="EXP1" aria-pressed="true">EXP1</button><button data-family-chart="EXP2" aria-pressed="false">EXP2</button></div></div>
- <p class="chart-guide"><b>Interpretación:</b> <span id="gain-interpretation" aria-live="polite">En EXP1, ninguna alternativa mejora significativamente la ganancia frente a NaN. miceforest sí muestra una caída significativa.</span></p>
- <div id="gain-chart" class="chart" aria-live="polite"></div><p id="gain-takeaway" class="takeaway"></p>
- <p class="bottom-note">El punto indica la diferencia media. p Holm corresponde a Wilcoxon, no a un test de medias.</p>
+<section id="ganancia" data-title="Métodos principales: corridas frente a NaN" data-source="stats" class="chart-slide">
+ <p class="eyebrow">05 / RESULTADOS · BLOQUE 1 · OCHO MÉTODOS PRINCIPALES</p><h2>¿Mejoran la ganancia frente a NaN?</h2>
+ <p class="chart-guide result-scope"><b>7 alternativas en las filas + NaN en la línea 0 = 8 métodos.</b><br>E4 es Forward fill solo. Comparamos las 30 corridas individuales.</p>
+ <div class="chart-toolbar"><p>Diferencia media de ganancia · millones de pesos</p><div class="segmented" role="group" aria-label="Experimento para ganancia"><button data-family-chart="EXP1" aria-pressed="true">EXP1</button><button data-family-chart="EXP2" aria-pressed="false">EXP2</button></div></div>
+ <div id="gain-chart" class="chart" aria-live="polite"></div>
+ <p class="takeaway gain-reading"><b>Interpretación:</b> <span id="gain-interpretation" aria-live="polite">En EXP1, ninguna alternativa mejora significativamente la ganancia frente a NaN. miceforest sí muestra una caída significativa.</span><small id="gain-takeaway"></small></p>
+ <p class="bottom-note">El punto resume 30 diferencias pareadas. Wilcoxon + Holm: el ajuste de EXP1 incluye también las cinco variantes de FF.</p>
 </section>
-<section id="ensambles" data-title="Ensamble de 30 modelos" data-source="results" class="chart-slide">
- <p class="eyebrow">05 / RESULTADOS</p><h2>Resultados al combinar 30 modelos</h2>
- <p class="chart-guide"><b>Un ensamble por método:</b> promediamos las 30 probabilidades de cada cliente y armamos un único ranking.</p>
+<section id="ensambles" data-title="Los mismos ocho métodos: ensambles" data-source="results" class="chart-slide">
+ <p class="eyebrow">05 / RESULTADOS · BLOQUE 1 · OCHO MÉTODOS PRINCIPALES</p><h2>Los ocho métodos, ahora en ensamble</h2>
+ <p class="chart-guide"><b>Una fila por método, incluido NaN.</b> Promediamos sus 30 probabilidades por cliente y evaluamos un único ranking.</p>
  <div class="chart-toolbar"><div class="segmented" role="group" aria-label="Experimento del ensamble"><button data-ensemble-family="EXP1" aria-pressed="true">EXP1</button><button data-ensemble-family="EXP2" aria-pressed="false">EXP2</button></div><div class="segmented" role="group" aria-label="Métrica del ensamble"><button data-ensemble-metric="gain" aria-pressed="true">Ganancia</button><button data-ensemble-metric="auc" aria-pressed="false">AUC</button></div><button class="text-button" data-table="base">Ver tabla</button></div>
  <div id="ensemble-chart" class="chart" aria-live="polite"></div><p id="ensemble-takeaway" class="takeaway" aria-live="polite"></p>
  <p class="bottom-note">Comparación descriptiva de los ocho métodos mostrados: no se evaluó significación entre ensambles. Escala ampliada para ver diferencias pequeñas.</p>
 </section>
-<section id="variantes-metodos" data-title="Qué cambia en las cinco variantes" data-source="ff">
- <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>Qué cambia en cada variante</h2>
- <p class="lead">Partimos de Forward fill: recuperar el último dato conocido del mismo cliente.</p>
+<section id="variantes-metodos" data-title="Cinco métodos adicionales a partir de FF" data-source="ff">
+ <p class="eyebrow">05 / RESULTADOS · BLOQUE 2 · VARIANTES DE FF</p><h2>Cinco variantes adicionales de FF</h2>
+ <p class="lead"><b>E4 sigue siendo FF solo.</b> Estas cinco variantes son métodos adicionales, evaluados por separado en <b>EXP1</b>.</p>
  <dl class="ff-variant-definitions">
   <div><dt>FF + cero</dt><dd>Aplicamos FF y completamos con <b>0</b> lo que todavía falta.</dd></div>
   <div><dt>FF + indicadores<br><span>+ cantidad de faltantes</span></dt><dd>Guardamos una marca de qué datos faltaban y cuántos faltantes tenía cada fila. Después aplicamos FF.</dd></div>
@@ -146,7 +158,7 @@
   <div><dt>FF + mediana posterior</dt><dd>Aplicamos FF y calculamos la mediana en <b>train ya rellenado</b>. Con ella completamos los faltantes restantes.</dd></div>
   <div><dt>FF límite 2 filas</dt><dd>Arrastramos el último valor conocido hasta <b>dos filas faltantes consecutivas</b> del mismo cliente. La tercera queda faltante.</dd></div>
  </dl>
- <p class="bottom-note">Previa y posterior indican cuándo calculamos la mediana. En ambas variantes, la usamos para completar después de aplicar FF.</p>
+ <p class="bottom-note">FF + cero aprovecha primero la historia. Ceros directos, del bloque anterior, pone 0 en todos los faltantes sin aplicar FF.</p>
 </section>
 <section id="medianas" data-title="Dos definiciones de mediana" data-source="ff">
  <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>El orden cambia<br>la mediana</h2>
@@ -167,40 +179,35 @@
  </table>
  <p class="takeaway">Se copia 80 dos veces. El tercer faltante queda como NaN.<br>FF sin límite también rellenaría noviembre con 80.</p><p class="bottom-note">Ejemplo ilustrativo. Contamos filas disponibles del cliente: mayo y octubre son dos filas faltantes, aunque haya meses sin registros.</p>
 </section>
-<section id="variantes" data-title="Variantes de Forward fill" data-source="stats" class="chart-slide">
- <p class="eyebrow">05 / RESULTADOS</p><h2>¿Podemos mejorar Forward fill?</h2>
- <div class="chart-toolbar"><p>EXP1 · 30 corridas individuales · diferencia frente a FF, en millones de pesos</p><button class="text-button" data-table="ff">Ver tabla completa</button></div>
+<section id="variantes" data-title="Cinco variantes frente al mismo FF solo" data-source="stats" class="chart-slide">
+ <p class="eyebrow">05 / RESULTADOS · BLOQUE 2 · VARIANTES DE FF</p><h2>¿Las variantes mejoran FF solo?</h2>
+ <div class="chart-toolbar"><p>5 variantes · EXP1 · 30 corridas individuales · diferencia en millones de pesos</p><button class="text-button" data-table="ff">Ver tabla completa</button></div>
  <p id="ff-reference" class="chart-guide" aria-live="polite"></p>
  <div id="ff-chart" class="chart" aria-live="polite"></div><p id="ff-takeaway" class="takeaway" aria-live="polite"></p>
  <p class="bottom-note">Wilcoxon pareado por semilla + ajuste de Holm. Comparamos ganancias de corridas individuales. No detectar diferencias no demuestra equivalencia.</p>
 </section>
 <section id="ff-cero" data-title="FF + cero frente a FF solo" data-source="stats" class="dark">
- <p class="eyebrow">05 / FOCO EN FF + CERO</p><h2>FF + cero mejora el AUC,<br>sin mejora concluyente de ganancia</h2>
- <p class="lead">Frente a FF solo, en EXP1. Comparación de 30 corridas pareadas.</p>
+ <p class="eyebrow">05 / RESULTADOS · BLOQUE 2 · DETALLE DE FF + CERO</p><h2>FF + cero mejora el AUC,<br>sin mejora concluyente de ganancia</h2>
+ <p class="lead">Una de las cinco variantes de EXP1. La comparamos con FF solo en 30 corridas pareadas.</p>
  <div class="hero-result"><strong data-value="ffGain">295,82</strong><span>M$<small>ganancia del ensamble de 30 modelos</small></span></div>
  <div class="three results-strip"><div><b>377</b><small>BAJA+2 capturadas por el ensamble</small></div><div><b>0,938077</b><small>AUC del ensamble</small></div><div><b>291,42 M$</b><small>ganancia media de las 30 corridas individuales</small></div></div>
  <p class="ff-evaluation-note">La significancia surge de comparar las <b>corridas individuales</b>.<br>El ensamble promedia las 30 probabilidades por cliente y se evalúa una sola vez.</p>
  <p class="bottom-note">EXP1 · 4.323 contactos. Wilcoxon pareado + Holm frente a FF solo: AUC p = 0,0031; ganancia p = 1.</p>
-</section>
-<section id="semillas" data-title="Variabilidad entre semillas" data-source="results" class="chart-slide">
- <p class="eyebrow">06 / INTERPRETACIÓN</p><h2>Un resultado, 30 semillas</h2><div class="chart-toolbar"><p>EXP1 · ganancia de cada modelo · M$</p><span class="legend"><i></i> Semilla <i class="mean-dot"></i> Media</span></div>
- <p class="chart-guide">Cada punto es una corrida con los mismos datos. Cambia la semilla que controla el azar del entrenamiento.</p>
- <div id="seed-chart" class="chart"></div><p class="takeaway">Las variaciones del modelo importan en la comparación.</p><p class="bottom-note">Puntos reales, sin intervalos inventados. Estas semillas comparten el mismo test de octubre.</p>
 </section>
 <section id="discusion" data-title="Lectura de los resultados" data-source="results">
  <p class="eyebrow">06 / DISCUSIÓN</p><h2>El mejor ranking no siempre<br>da la mayor ganancia</h2>
  <div class="two result-columns"><div><h3>EXP1</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>FF + mediana posterior</b><strong>0,938251</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge y FF + cero</b><strong>295,82 M$</strong></div></div><div><h3>EXP2</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>Ceros directos</b><strong>0,937779</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge iterativo</b><strong>297,22 M$</strong></div></div></div>
  <p class="memory-cue"><b>AUC:</b> ranking completo. <b>Ganancia:</b> primeros N contactos.<br>Estos máximos observados describen los ensambles, sin probar superioridad estadística.</p>
 </section>
-<section id="limites" data-title="Alcance y sesgos" data-source="limits">
- <p class="eyebrow">07 / ALCANCE</p><h2>Qué falta para generalizar</h2>
- <div class="limit-list"><div><b>Un solo mes de test</b><span>Repetir en otros meses para comprobar estabilidad.</span></div><div><b>Selección sobre E0</b><span>Los parámetros elegidos pueden favorecer al control.</span></div><div><b>Reutilización del test</b><span>Mirar resultados puede influir en las variantes siguientes.</span></div><div><b>Indicadores + cantidad de nulos</b><span>Se evalúan juntos. Falta separar cuánto aporta cada uno.</span></div><div><b>Ensamble FF</b><span>Falta compararlo por cliente con predicciones alineadas.</span></div></div>
- <button class="text-button" data-dialog="historical">Ver histórico marzo–junio</button><p class="bottom-note">El histórico se conserva por separado: cambia el train y falta una identidad completa de la corrida.</p>
-</section>
 <section id="conclusiones" data-title="Conclusiones y próximo experimento" data-source="stats" class="dark">
- <p class="eyebrow">08 / CONCLUSIONES</p><h2>La imputación puede ayudar.<br>Depende de la configuración.</h2>
- <div class="conclusion"><b>Ridge en EXP2</b><p>Única mejora significativa de ganancia frente a E0<br><span>EXP1 y EXP2 · +5,17 M$ de media · p Holm ≈ 0,000117</span></p></div><div class="conclusion"><b>Extensiones de FF</b><p>Sin mejora concluyente de ganancia frente a FF</p></div>
+ <p class="eyebrow">07 / CONCLUSIONES</p><h2>La imputación puede ayudar.<br>Depende de la configuración.</h2>
+ <div class="conclusion"><b>Métodos principales</b><p>Ridge en EXP2 mejora significativamente la ganancia frente a NaN<br><span>+5,17 M$ de media · p Holm ≈ 0,000117</span></p></div><div class="conclusion"><b>Variantes de FF</b><p>Ninguna mejora significativamente la ganancia frente a FF solo<br><span>FF + cero sí mejora el AUC frente a FF solo.</span></p></div>
  <div class="next-step"><span>PRÓXIMO EXPERIMENTO</span><strong>Otra ventana temporal</strong><small>Indicadores: comparar con y sin ellos, manteniendo parámetros, árboles y N. Ensambles: comparación por cliente.</small></div>
+</section>
+<section id="limites" data-title="Qué más podemos probar" data-source="limits">
+ <p class="eyebrow">08 / PRÓXIMAS PRUEBAS</p><h2>Qué más podemos probar</h2>
+ <div class="limit-list"><div><b>Otros meses</b><span>Repetir la evaluación para ver si los resultados se mantienen.</span></div><div><b>Parámetros por método</b><span>Elegir una configuración para cada imputación y comparar con la actual, elegida sobre NaN.</span></div><div><b>Un test nuevo</b><span>Reservar otro período para evaluar las variantes que propongamos.</span></div><div><b>Indicadores por separado</b><span>Medir cuánto aportan las marcas de ausencia y cuánto el contador de faltantes.</span></div><div><b>Comparar ensambles de FF</b><span>Contrastar sus predicciones para los mismos clientes, alineadas por identificador.</span></div></div>
+ <button class="text-button" data-dialog="historical">Ver histórico marzo–junio</button><p class="bottom-note">El histórico se conserva por separado: cambia el train y falta una identidad completa de la corrida.</p>
 </section>
 <section id="fuentes" data-title="Fuentes y reproducción" data-source="bibliography">
  <p class="eyebrow">09 / FUENTES</p><h2>Código, resultados<br>y reproducción</h2>
@@ -208,7 +215,7 @@
  <p class="closing-question">¿Qué cambia al repetirlo en otro mes?</p>
 </section>
 </div></main>
-<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 21</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
+<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 23</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
 <div class="progress-track"><div id="progress-fill"></div></div>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="Cerrar">×</button></div><div id="dialog-content"></div></dialog>
 <noscript><p class="noscript">Activá JavaScript para la navegación y los gráficos. Los resultados completos están en el <a href="https://agustinberna.github.io/experimentos-colaborativos/consolidado.html">dashboard consolidado</a>.</p></noscript>

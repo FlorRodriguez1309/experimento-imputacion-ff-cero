@@ -9,7 +9,7 @@ const pformat = p => p<.001 ? p.toExponential(2).replace('.',',') : fmt(p,3);
 const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let active = 0, data, chartFamily = 'EXP1', ensembleFamily = 'EXP1', ensembleMetric = 'gain';
 let dialogTrigger;
-const labels = {E0:'NaN nativo',E1:'Media',E2:'Mediana',E3:'Moda',E4:'Forward fill',E5:'Ridge iterativo',E6:'miceforest',ZERO:'Ceros directos',FF_IND:'FF + indicadores + cantidad de nulos',FF_MED_POST:'FF + mediana posterior',FF_LIMIT2ROWS:'FF límite 2 filas',FF_ZERO:'FF + cero',FF_MED_PRE:'FF + mediana previa'};
+const labels = {E0:'NaN nativo',E1:'Media',E2:'Mediana',E3:'Moda',E4:'Forward fill solo',E5:'Ridge iterativo',E6:'miceforest',ZERO:'Ceros directos',FF_IND:'FF + indicadores + cantidad de nulos',FF_MED_POST:'FF + mediana posterior',FF_LIMIT2ROWS:'FF límite 2 filas',FF_ZERO:'FF + cero',FF_MED_PRE:'FF + mediana previa'};
 const baseMethods=['E0','E1','E2','E3','E4','E5','E6','ZERO'];
 const ffMethods=['FF_IND','FF_MED_POST','FF_LIMIT2ROWS','FF_ZERO','FF_MED_PRE'];
 const repo='https://github.com/FlorRodriguez1309/experimento-imputacion-ff-cero';
@@ -87,7 +87,7 @@ function renderGain(){
 function ensembleInterpretation(fam,metric){
  const ridge=summary(fam,'E5'),nan=summary(fam,'E0'),zero=summary(fam,'ZERO');
  if(metric==='gain') return `Ridge obtiene la mayor ganancia observada: $${fmt(ridge.gain_ensemble/1e6)} millones, $${fmt((ridge.gain_ensemble-nan.gain_ensemble)/1e6)} millones más que NaN, con ${fmt(data.families[fam].n,0)} contactos. `+(fam==='EXP1'
-   ? 'Mediana y Forward fill comparten el segundo lugar.'
+   ? 'Mediana y Forward fill solo comparten el segundo lugar.'
    : 'miceforest queda por debajo de NaN.');
  return fam==='EXP1'
    ? `Ridge tiene el AUC más alto (${fmt(ridge.auc_ensemble,6)}), apenas por encima de ceros directos (${fmt(zero.auc_ensemble,6)}). En este experimento, Ridge también encabeza la ganancia.`
@@ -102,14 +102,11 @@ function renderEnsemble(){
 }
 function renderFF(){
  const rows=ffMethods.map(m=>{const t=test('EXP1',m,'E4','gain_at_n_fijo');return{family:'EXP1',method:m,value:t.delta_mean/1e6,p:t.p_holm,kind:'gain-delta',reference:'E4'};});
- $('#ff-reference').innerHTML=`<b>Referencia: Forward fill solo.</b> Ganancia media: <b>$${fmt(summary('EXP1','E4').gain_mean/1e6)} millones.</b><br>La línea 0 representa esa referencia; los puntos muestran cuánto cambia la ganancia.`;
+ $('#ff-reference').innerHTML=`<b>El mismo FF solo (E4) del bloque anterior:</b> $${fmt(summary('EXP1','E4').gain_mean/1e6)} millones de ganancia media.<br>Ahora es la línea 0: comparamos las cinco variantes contra él.`;
  $('#ff-chart').innerHTML=chartSVG(rows,{domain:[-1.25,1.5],ticks:[-1,-.5,0,.5,1,1.5],format:v=>signed(v),caption:'EXP1: diferencia de ganancia media de cinco variantes frente a Forward fill solo',pvalues:true,plotHeight:340});
  const medianDelta=test('EXP1','FF_MED_POST','E4','gain_at_n_fijo').delta_mean/1e6;
  $('#ff-takeaway').innerHTML=`<b>Interpretación:</b> FF + mediana posterior muestra la mayor mejora media (+$${fmt(medianDelta)} millones), pero <b>ninguna variante mejora significativamente la ganancia</b> frente a Forward fill solo.`;
 }
-function renderSeeds(){const methods=['E0','E4','FF_ZERO','FF_MED_POST'];const left=275,right=1120,top=60,bottom=300,x=v=>left+(v-280)/24*(right-left);let svg='<svg viewBox="0 0 1200 380" role="img" aria-label="Ganancia de 30 semillas por método en EXP1, escala 280 a 304 millones de pesos"><title>Variabilidad de ganancia de 30 semillas</title>';
- [280,286,292,298,304].forEach(v=>svg+=`<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="20" y2="${bottom+10}"/><text class="axis" x="${x(v)}" y="${bottom+45}" text-anchor="middle">${v}</text>`);
- methods.forEach((m,i)=>{const y=top+i*70;svg+=`<text x="0" y="${y+5}">${labels[m]}</text>`;const rows=data.seeds.filter(r=>r.family==='EXP1'&&r.method===m).sort((a,b)=>a.seed-b.seed);rows.forEach((r,k)=>{const val=r.gain_at_n_fijo/1e6;svg+=`<circle cx="${x(val)}" cy="${y+((k%7)-3)*4}" r="4.3" fill="#81917c" fill-opacity=".7"><title>Semilla ${r.seed}: ${fmt(val)} M$</title></circle>`;});svg+=`<circle cx="${x(summary('EXP1',m).gain_mean/1e6)}" cy="${y}" r="7.5" fill="#d54a2e" stroke="${getComputedStyle(document.body).getPropertyValue('--paper')}" stroke-width="2"><title>Media: ${fmt(summary('EXP1',m).gain_mean/1e6)} M$</title></circle>`;});$('#seed-chart').innerHTML=svg+'</svg>';}
 function resultsTable(family,methods,withTests=false){const heads=['Método','AUC ens.','Ganancia ens. (M$)','BAJA+2','Media (M$)',...(withTests?['p ganancia vs E0','p ganancia vs E4']:[])];return `<p>${family} · N=${fmt(data.families[family].n,0)} · 30 semillas. AUC del ensamble y ganancia del ensamble son evaluaciones del ranking promedio.</p><div class="table-wrap"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${methods.map(m=>{const s=summary(family,m);let cells=[labels[m],fmt(s.auc_ensemble,6),fmt(s.gain_ensemble/1e6),s.baja2_ensemble,fmt(s.gain_mean/1e6)];if(withTests)cells.push(m==='E0'?'—':pformat(test(family,m,'E0','gain_at_n_fijo').p_holm),m==='E0'||m==='E4'?'—':pformat(test(family,m,'E4','gain_at_n_fijo').p_holm));return'<tr>'+cells.map((c,i)=>i===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')+'</tr>';}).join('')}</tbody></table></div>`;}
 function showDetail(row){const s=summary(row.family,row.method);showDialog(labels[row.method],`<p>${row.family} · ${data.families[row.family].trees} árboles · N=${fmt(s.n,0)}</p>${row.kind==='gain-delta'?`<p>Diferencia media de ganancia frente a ${labels[row.reference]}: <b>${signed(row.value,3)} M$</b>.<br>Wilcoxon pareado por semilla, p Holm=<b>${fmt(row.p,6)}</b>.</p>`:''}${resultsTable(row.family,[row.method])}<p>El contraste por semilla no es un test de diferencias entre ensambles.</p>`);}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-detail]');if(!b)return;if(b.dataset.go)go(slides.findIndex(s=>s.id===b.dataset.go));if(b.dataset.index){$('#detail-dialog').close();go(Number(b.dataset.index));}if(b.dataset.demo)demo(Number(b.dataset.demo));if(b.dataset.familyChart){chartFamily=b.dataset.familyChart;renderGain();}if(b.dataset.ensembleFamily){ensembleFamily=b.dataset.ensembleFamily;renderEnsemble();}if(b.dataset.ensembleMetric){ensembleMetric=b.dataset.ensembleMetric;renderEnsemble();}if(b.dataset.detail)showDetail(JSON.parse(b.dataset.detail));if(b.dataset.table&&data)showDialog('Resultados completos',b.dataset.table==='ff'?resultsTable('EXP1',['E0','E4',...ffMethods],true):resultsTable('EXP1',baseMethods)+resultsTable('EXP2',baseMethods));if(b.dataset.dialog==='bibliography')showDialog('Bibliografía',sources('bibliography'));if(b.dataset.dialog==='historical'&&data)showDialog('Histórico marzo–junio',`<p>Ventana diferente. Los scripts declaran 280 árboles y N=4.323, pero falta una identidad completa de la corrida. No se mezcla con EXP1 o EXP2.</p>${resultsTable('HIST_MJ',['E0','E4','FF_IND','FF_MED_POST','FF_LIMIT2ROWS'])}`);});
@@ -119,7 +116,7 @@ try {
  const embeddedResults=$('#presentation-data');
  if(!embeddedResults)throw Error('Faltan los resultados incluidos en la presentación');
  data=JSON.parse(embeddedResults.textContent);
- renderGain();renderEnsemble();renderFF();renderSeeds();
+ renderGain();renderEnsemble();renderFF();
  document.body.dataset.loaded='true';
 } catch(e) {
  $$('.chart').forEach(el=>el.innerHTML='<p class="error-note">No se pudieron leer los resultados incluidos en esta versión. Abrí la presentación publicada o el dashboard desde Fuentes.</p>');
