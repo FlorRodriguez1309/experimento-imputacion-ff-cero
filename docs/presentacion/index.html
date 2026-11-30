@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-25-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-25-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-grafico-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-grafico-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -51,19 +51,6 @@
   <div class="ridge-stage ridge-result"><span class="ridge-stage-label">03 / RESULTADO</span><h3>La última estimación</h3><p>La última ronda <b>usa lo actualizado en los pasos anteriores</b>. Conservamos su resultado.</p><p>Lo convertimos a su unidad original: por ejemplo, pesos.</p><p class="ridge-small">Los datos observados se conservan.</p></div>
  </div>
  <div class="ridge-key"><div><h3>Regularización</h3><p>Penaliza pesos muy grandes (cuánto influye cada variable) para no ajustar tanto al ruido de train.</p></div><div><h3>Qué guardamos</h3><p><b>Escalador:</b> promedios y desvíos de train.<br><b>Imputador:</b> regresiones y variables de cada paso.</p></div><div><h3>Aplicación a octubre</h3><p>Reutilizamos el escalador y toda la secuencia aprendida, sin volver a entrenar.</p></div></div>
-</section>
-<section id="ridge-25" data-title="Ridge: 25 variables juntas" data-source="ridge" class="method-detail">
- <p class="eyebrow">03 / MÉTODOS · E5 · CÓMO SE CONFIGURÓ LA CORRIDA</p><h2>25 variables, una sola estimación</h2>
- <p class="lead">La tabla tiene <b>150 variables base</b>. Para estimar una —por ejemplo, saldo—<br>se eligen <b>25 de las otras 149</b> y se usan juntas.</p>
- <div class="ridge25-flow" role="group" aria-label="25 valores del mismo registro entran juntos a una regresión, que produce un único saldo estimado">
-  <div class="ridge25-input"><span class="ridge-stage-label">01 / ENTRADAS</span><h3>25 valores del<br>mismo registro</h3><ol class="predictor-grid" aria-label="Las 25 variables predictoras elegidas"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li><li>07</li><li>08</li><li>09</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li></ol><p>Cada casillero es una variable elegida, con su valor observado o ya imputado.</p></div>
-  <div class="ridge-connector" aria-hidden="true">→</div>
-  <div class="ridge25-model"><span class="ridge-stage-label">02 / COMBINACIÓN</span><h3>Una regresión<br>con las 25 juntas</h3><p>Aprende un <b>peso para cada variable</b> usando filas con saldo observado.</p><p>Combina los 25 valores según esos pesos y suma un término inicial.</p></div>
-  <div class="ridge-connector" aria-hidden="true">→</div>
-  <div class="ridge25-output"><span class="ridge-stage-label">03 / SALIDA</span><h3>Un saldo<br>estimado</h3><p>Una única predicción para ese registro en esa ronda.</p><p><b>No se elige entre 25 saldos.</b></p></div>
- </div>
- <div class="ridge25-equation"><p>predicción = base + peso₁ × valor₁ + … + peso₂₅ × valor₂₅</p><small>Los pesos indican cuánto influye cada variable. El cálculo se hace en la escala estandarizada.</small></div>
- <p class="memory-cue"><b>Después sigue con las demás variables y repite las rondas.</b> Queda la última estimación de cada faltante, convertida a su unidad original.</p>
 </section>
 <section id="ridge-ejemplo" data-title="Ridge: ejemplo simplificado de dos variables" data-source="ridge-example" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Ejemplo simplificado: dos variables</h2>
