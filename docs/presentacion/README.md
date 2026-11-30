@@ -1,6 +1,6 @@
 # Presentación web del experimento
 
-Versión para exposición oral en 22 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
+Versión para exposición oral en 21 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
 
 ## Uso
 
@@ -16,8 +16,7 @@ Versión para exposición oral en 22 diapositivas. Sitio estático servido por G
 - Diapositiva 14: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
 - Diapositivas 15 y 16: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
 - Diapositiva 17: ganancia de las cinco variantes frente al mismo FF solo del primer bloque, con su ganancia media de referencia y tabla con p ajustados.
-- Diapositiva 18: detalle de FF + cero, una de las cinco variantes ya comparadas.
-- Diapositivas 19 a 22: síntesis de AUC y ganancia, conclusiones, próximas pruebas y fuentes, en ese orden. La slide 21 presenta las limitaciones actuales como preguntas para nuevos experimentos.
+- Diapositivas 18 a 21: síntesis de AUC y ganancia, conclusiones, próximas pruebas y fuentes, en ese orden. La slide 20 presenta las limitaciones actuales como preguntas para nuevos experimentos.
 - En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores.
 - `?lectura=1` permite lectura vertical también en una computadora.
 
@@ -62,7 +61,7 @@ Los 280 y 361 árboles proceden de selecciones independientes sobre el E0 de cad
 
 ## Speech por diapositiva
 
-El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 22 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las transiciones entre los dos bloques, sus controles y sus tipos de evaluación. Las limitaciones y los experimentos pendientes siguen explícitos.
+El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 21 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las transiciones entre los dos bloques, sus controles y sus tipos de evaluación. Las limitaciones y los experimentos pendientes siguen explícitos.
 
 Las diapositivas muestran ayudas memoria para exponer sin abrir el Speech: train/validación/test, lags y deltas, definición de cada imputación, lectura de gráficos, ensambles, semillas pareadas, Wilcoxon y Holm. Los guiones completos siguen disponibles.
 

@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=orden-forward-fill-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=orden-forward-fill-20261130"></script><script defer src="app.js?v=orden-forward-fill-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=sin-detalle-ff-cero-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=sin-detalle-ff-cero-20261130"></script><script defer src="app.js?v=sin-detalle-ff-cero-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -180,14 +180,6 @@
  <div id="ff-chart" class="chart" aria-live="polite"></div><p id="ff-takeaway" class="takeaway" aria-live="polite"></p>
  <p class="bottom-note">Wilcoxon pareado por semilla + ajuste de Holm. Comparamos ganancias de corridas individuales. No detectar diferencias no demuestra equivalencia.</p>
 </section>
-<section id="ff-cero" data-title="FF + cero frente a FF solo" data-source="stats" class="dark">
- <p class="eyebrow">05 / RESULTADOS · BLOQUE 2 · DETALLE DE FF + CERO</p><h2>FF + cero mejora el AUC,<br>sin mejora concluyente de ganancia</h2>
- <p class="lead">Una de las cinco variantes de EXP1. La comparamos con FF solo en 30 corridas pareadas.</p>
- <div class="hero-result"><strong data-value="ffGain">295,82</strong><span>M$<small>ganancia del ensamble de 30 modelos</small></span></div>
- <div class="three results-strip"><div><b>377</b><small>BAJA+2 capturadas por el ensamble</small></div><div><b>0,938077</b><small>AUC del ensamble</small></div><div><b>291,42 M$</b><small>ganancia media de las 30 corridas individuales</small></div></div>
- <p class="ff-evaluation-note">La significancia surge de comparar las <b>corridas individuales</b>.<br>El ensamble promedia las 30 probabilidades por cliente y se evalúa una sola vez.</p>
- <p class="bottom-note">EXP1 · 4.323 contactos. Wilcoxon pareado + Holm frente a FF solo: AUC p = 0,0031; ganancia p = 1.</p>
-</section>
 <section id="discusion" data-title="Lectura de los resultados" data-source="results">
  <p class="eyebrow">06 / DISCUSIÓN</p><h2>El mejor ranking no siempre<br>da la mayor ganancia</h2>
  <div class="two result-columns"><div><h3>EXP1</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>FF + mediana posterior</b><strong>0,938251</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge y FF + cero</b><strong>295,82 M$</strong></div></div><div><h3>EXP2</h3><div class="result-pair"><span>Mayor AUC del ensamble</span><b>Ceros directos</b><strong>0,937779</strong></div><div class="result-pair"><span>Mayor ganancia del ensamble</span><b>Ridge iterativo</b><strong>297,22 M$</strong></div></div></div>
@@ -208,7 +200,7 @@
  <p class="closing-question">¿Qué cambia al repetirlo en otro mes?</p>
 </section>
 </div></main>
-<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 22</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
+<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 21</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
 <div class="progress-track"><div id="progress-fill"></div></div>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="Cerrar">×</button></div><div id="dialog-content"></div></dialog>
 <noscript><p class="noscript">Activá JavaScript para la navegación y los gráficos. Los resultados completos están en el <a href="https://agustinberna.github.io/experimentos-colaborativos/consolidado.html">dashboard consolidado</a>.</p></noscript>
