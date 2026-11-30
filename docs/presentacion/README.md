@@ -1,17 +1,18 @@
 # Presentación web del experimento
 
-Versión para exposición oral en 21 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
+Versión para exposición oral en 22 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
 
 ## Uso
 
 - Flechas del teclado o de la barra inferior para avanzar y retroceder.
 - Índice para saltar a un tema; Fuentes muestra únicamente las referencias de esa diapositiva.
-- Diapositivas 6 y 7: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
-- Diapositiva 8: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
-- Diapositiva 11: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
-- Diapositiva 12: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
-- Diapositiva 13: cinco extensiones FF y tabla con p ajustados.
-- Diapositiva 17: puntos de las 30 semillas reales.
+- Diapositivas 6 y 8: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
+- Diapositiva 7: ejemplo **simulado** de Ridge con dos variables, una recta de regresión y la evolución de un faltante entre rondas. No contiene datos ni resultados de la corrida.
+- Diapositiva 9: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
+- Diapositiva 12: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
+- Diapositiva 13: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
+- Diapositiva 14: cinco extensiones FF y tabla con p ajustados.
+- Diapositiva 18: puntos de las 30 semillas reales.
 - En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores. El gráfico de semillas permite desplazamiento horizontal.
 - `?lectura=1` permite lectura vertical también en una computadora.
 
@@ -40,6 +41,8 @@ python -m http.server 8765 --directory docs
 Abrir `http://localhost:8765/presentacion/`. El script recalcula los 294 contrastes desde las métricas por semilla y verifica los 26 resúmenes. La opción `--panel` solo imprime agregados de la auditoría temporal. No reentrena modelos ni recalcula predicciones de ensambles.
 
 Si se actualizan resultados, hay que revisar también las cifras destacadas en `index.html` y los textos de `app.js`, conservar la versión fuente y volver a verificar. Esta página representa una versión fija del trabajo.
+
+El ejemplo didáctico de Ridge se regenera con `python analysis/generar_ejemplo_ridge.py` (numpy, scikit-learn 1.9.1 y matplotlib). Produce los SVG de `assets/` y un JSON con los datos simulados y las estimaciones por ronda. Verifica que la secuencia reconstruida coincida con `IterativeImputer.transform` y que los valores observados se conserven. La regresión del gráfico usa una predictora; las regresiones del experimento usaron 25.
 
 ## Clarificaciones de la presentación
 

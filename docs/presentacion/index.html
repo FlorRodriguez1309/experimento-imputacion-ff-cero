@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-diagrama-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-20261130"></script><script defer src="app.js?v=de022b0"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-ejemplo-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-ejemplo-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -42,15 +42,24 @@
 </section>
 <section id="ridge" data-title="Ridge iterativo, paso a paso" data-source="ridge" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E5</p><h2>Ridge iterativo</h2>
- <p class="lead">Completa variables por turnos: cada paso usa las estimaciones que ya se actualizaron.</p>
+ <p class="lead">Completa una variable, sigue con la siguiente y vuelve a recorrerlas usando los valores actualizados.</p>
  <div class="ridge-flow" role="group" aria-label="Preparar los datos, estimar las variables por turnos, repetir hasta 10 rondas y conservar la última estimación">
-  <div class="ridge-stage ridge-prepare"><span class="ridge-stage-label">01 / PREPARAR</span><h3>Una escala común</h3><p>Saldo, edad y operaciones tienen escalas distintas.</p><div class="ridge-formula"><span>valor − promedio</span><span>desvío estándar</span></div><p class="ridge-small">Promedio y desvío de cada variable en train.<br><b>Inicio de faltantes: mediana.</b></p></div>
+  <div class="ridge-stage ridge-prepare"><span class="ridge-stage-label">01 / PREPARAR</span><h3>Una escala común</h3><p>Saldo, edad y operaciones tienen escalas distintas.</p><div class="ridge-formula"><span>valor − promedio</span><span>desvío estándar</span></div><p class="ridge-small"><b>Al empezar, rellena cada faltante con la mediana de su variable en train.</b> Es un valor provisional.</p></div>
   <div class="ridge-connector" aria-hidden="true">→</div>
-  <div class="ridge-stage ridge-cycle"><span class="ridge-stage-label">02 / UNA RONDA</span><h3>Estimar las variables por turnos</h3><p>Para cada variable, sortea <b>25 de las otras 149</b>.<br>Mayor correlación absoluta → más probabilidad.</p><p class="ridge-fit">La regresión aprende de lo observado y actualiza los faltantes.</p><div class="ridge-variables" aria-label="Estimar la variable A, luego la B y continuar con las demás"><div><small>Variable</small><b>A</b></div><span aria-hidden="true">→</span><div><small>Variable</small><b>B</b></div><span aria-hidden="true">→</span><div><small>Las demás</small><b>…</b></div></div><div class="ridge-loop"><svg viewBox="0 0 600 78" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ridge-loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs><path d="M 522 3 V 48 Q 522 64 506 64 H 94 Q 78 64 78 48 V 6" marker-end="url(#ridge-loop-arrow)"/></svg><p>Volver a recorrer<br><b>hasta 10 rondas</b></p></div></div>
+  <div class="ridge-stage ridge-cycle"><span class="ridge-stage-label">02 / UNA RONDA</span><h3>Estimar las variables por turnos</h3><p>Para cada variable, sortea <b>25 de las otras 149</b>.<br>Mayor correlación absoluta → más probabilidad.</p><p class="ridge-fit">La regresión aprende de lo observado y actualiza los faltantes.</p><div class="ridge-variables" aria-label="Completar A, después B y seguir hasta recorrer todas las variables"><div><small>Completar</small><b>A</b></div><span aria-hidden="true">→</span><div><small>Después</small><b>B</b></div><span aria-hidden="true">→</span><div><small>Seguir con</small><b>…</b></div></div><div class="ridge-loop"><svg viewBox="0 0 600 78" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ridge-loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs><path d="M 522 3 V 48 Q 522 64 506 64 H 94 Q 78 64 78 48 V 6" marker-end="url(#ridge-loop-arrow)"/></svg><p>Volver a A con lo actualizado<br><b>hasta 10 rondas</b></p></div></div>
   <div class="ridge-connector ridge-exit" aria-hidden="true"><small>Al terminar</small>→</div>
-  <div class="ridge-stage ridge-result"><span class="ridge-stage-label">03 / RESULTADO</span><h3>La última estimación</h3><p>Queda el valor de la <b>última ronda</b>.</p><p>Lo convertimos a su unidad original: por ejemplo, pesos.</p><p class="ridge-small">Los datos que ya estaban observados se conservan.</p></div>
+  <div class="ridge-stage ridge-result"><span class="ridge-stage-label">03 / RESULTADO</span><h3>La última estimación</h3><p>La última ronda <b>usa lo actualizado en los pasos anteriores</b>. Conservamos su resultado.</p><p>Lo convertimos a su unidad original: por ejemplo, pesos.</p><p class="ridge-small">Los datos observados se conservan.</p></div>
  </div>
- <div class="ridge-key"><div><h3>Regularización</h3><p>Penaliza pesos muy grandes (cuánto influye cada variable) para no ajustar tanto al ruido de train.</p></div><div><h3>Qué guardamos</h3><p><b>Escalador:</b> promedios y desvíos.<br><b>Imputador:</b> regresiones y variables de cada paso.</p></div><div><h3>Aplicación a octubre</h3><p>Reutilizamos el escalador y toda la secuencia aprendida, sin volver a entrenar.</p></div></div>
+ <div class="ridge-key"><div><h3>Regularización</h3><p>Penaliza pesos muy grandes (cuánto influye cada variable) para no ajustar tanto al ruido de train.</p></div><div><h3>Qué guardamos</h3><p><b>Escalador:</b> promedios y desvíos de train.<br><b>Imputador:</b> regresiones y variables de cada paso.</p></div><div><h3>Aplicación a octubre</h3><p>Reutilizamos el escalador y toda la secuencia aprendida, sin volver a entrenar.</p></div></div>
+</section>
+<section id="ridge-ejemplo" data-title="Ridge: un faltante entre rondas" data-source="ridge-example" class="method-detail">
+ <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Cómo se estima un faltante</h2>
+ <p class="lead">Dos variables para visualizar el mecanismo. En la corrida usamos 25 predictoras por variable.</p>
+ <div class="ridge-example-grid">
+  <figure><h3>La regresión usa lo observado</h3><img src="assets/ridge-regresion.svg" width="660" height="425" alt="Datos simulados de A y B y la recta de regresión final. Un faltante de A parte de la mediana y se actualiza con la predicción correspondiente a su B observado."><figcaption>La recta estima A a partir de B. El marcador naranja completa un faltante del mismo registro.</figcaption></figure>
+  <figure><h3>Ese faltante cambia entre rondas</h3><img src="assets/ridge-rondas.svg" width="660" height="425" alt="Ejemplo simulado: A comienza en la mediana 101,1. Tras las rondas 1 a 4 vale 157,6; 161,4; 161,5 y 161,5. Se conserva la estimación de la ronda 4."><figcaption>Cada ronda usa lo actualizado en los pasos anteriores. <b>Se conserva la última estimación.</b></figcaption></figure>
+ </div>
+ <p class="memory-cue"><b>La mediana es solo el punto de partida.</b> En este ejemplo se detuvo tras 4 rondas, cuando los cambios fueron muy pequeños.</p>
 </section>
 <section id="miceforest" data-title="miceforest, árboles y donantes" data-source="miceforest" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E6</p><h2>miceforest</h2>
