@@ -63,7 +63,10 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 #inferencia .inference-lead b,#inferencia .stat-flow strong{font-weight:600;color:var(--ink)}
 #inferencia .stat-flow{margin:32px 0 24px;gap:50px}
 #inferencia .stat-flow span{font-size:24px;line-height:1.4}
-#inferencia .comparison-line{padding:20px 0;font-size:24px}
+#inferencia .inference-comparisons h3{font-size:24px;letter-spacing:0;margin-bottom:10px}
+#inferencia .comparison-line{padding:12px 0;font-size:22px;gap:28px}
+#inferencia .comparison-line>b{width:245px;flex-shrink:0}
+#inferencia .comparison-line strong{font-weight:600;color:var(--ink)}
 .method-detail h2{margin-bottom:22px}
 .method-detail .lead{max-width:1250px;font-size:28px}
 .method-columns{grid-template-columns:1.3fr 1fr;gap:65px;margin-top:34px}
@@ -161,6 +164,9 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
  #inferencia .stat-flow>div{flex:1 1 100%}
  #inferencia .stat-flow span{font-size:19px;margin-top:8px}
  #inferencia .comparison-line{font-size:18px}
+ #inferencia .inference-comparisons h3{font-size:20px}
+ #inferencia .comparison-line{display:block}
+ #inferencia .comparison-line>b{display:block;width:auto;margin-bottom:7px}
  .method-detail .lead{font-size:21px}
  .method-columns{grid-template-columns:1fr;gap:28px;margin-top:28px}
  .method-steps li{padding-left:34px}

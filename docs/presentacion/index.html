@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=inferencia-clara-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=inferencia-clara-20261130"></script><script defer src="app.js?v=inferencia-clara-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=inferencia-umbral-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=inferencia-umbral-20261130"></script><script defer src="app.js?v=inferencia-clara-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -98,10 +98,13 @@
 </section>
 <section id="inferencia" data-title="Cómo contrastamos" data-source="stats">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>30 semillas pareadas</h2>
- <p class="lead inference-lead"><b>30 corridas por método.</b> Cambiamos la semilla: el número que controla el azar del entrenamiento.</p>
+ <p class="lead inference-lead"><b>30 corridas por método.</b> Cambiamos la semilla en cada corrida.</p>
  <p class="lead inference-lead"><b>Comparación pareada.</b> Usamos la misma lista de semillas para todos los métodos. Comparamos las corridas con la misma semilla y obtenemos <b>30 diferencias emparejadas</b>.</p>
- <div class="stat-flow"><div><b>Wilcoxon</b><span>Considera la dirección y el tamaño relativo de las diferencias, no solo cuántas veces gana cada método.</span><span><strong>Bilateral:</strong> puede detectar mejoras o empeoramientos.</span></div><div><b>Holm</b><span>Ajusta los valores p al comparar varios métodos. Así controla el riesgo de declarar diferencias significativas por azar.</span></div><div><b>α = 0,05</b><span>p Holm &lt; 0,05: evidencia de diferencia bajo los supuestos del test.</span></div></div>
- <div class="comparison-line"><b>vs. NaN</b><span>12 alternativas en EXP1 / 7 en EXP2</span></div><div class="comparison-line"><b>vs. FF</b><span>5 extensiones en EXP1</span></div>
+ <div class="stat-flow"><div><b>Wilcoxon</b><span>Considera la dirección y el tamaño relativo de las diferencias, no solo cuántas veces gana cada método.</span><span><strong>Bilateral:</strong> puede detectar mejoras o empeoramientos.</span></div><div><b>Holm</b><span>Ajusta los valores p al comparar varios métodos. Así controla el riesgo de declarar diferencias significativas por azar.</span></div><div><b>Significancia</b><span>Miramos el <strong>p ajustado por Holm</strong>.</span><span><strong>Menor que 0,05:</strong> significativo.<br><strong>0,05 o más:</strong> no significativo.</span></div></div>
+ <div class="inference-comparisons"><h3>Comparaciones que incluye cada ajuste de Holm</h3>
+  <div class="comparison-line"><b>Contra NaN</b><span>Cada alternativa frente al modelo sin imputar:<br><strong>12 comparaciones en EXP1 y 7 en EXP2.</strong></span></div>
+  <div class="comparison-line"><b>Contra forward fill</b><span>Cada extensión frente a forward fill solo:<br><strong>5 comparaciones en EXP1.</strong></span></div>
+ </div>
  <p class="bottom-note">Las semillas comparten clientes y mes. Los contrastes no prueban diferencias entre ensambles ni generalización temporal.</p>
 </section>
 <section id="ganancia" data-title="Ganancia por semilla" data-source="stats" class="chart-slide">
