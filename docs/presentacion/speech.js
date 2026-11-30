@@ -49,11 +49,6 @@ const speeches = {
     'Este es un ejemplo inventado para mostrar cómo funciona, con una variable de un cliente a lo largo de varios meses. En la vista original hay valores conocidos y espacios vacíos.',
     'Si seleccionamos Forward fill, cada espacio toma el último valor conocido de ese cliente. El primer faltante sigue vacío porque todavía no hay historia. Ese es E4, Forward fill solo. Al seleccionar FF más cero, completamos ese faltante residual con cero: es otro método, una de las cinco variantes que mostraremos después. Por eso FF más cero es distinto de poner cero directamente en todos los faltantes.'
   ],
-  metricas: [
-    'Acá medimos dos cosas. El AUC evalúa qué tan bien el modelo coloca a quienes se dan de baja por encima de quienes permanecen, considerando el ranking completo. Para esa métrica agrupamos BAJA más uno y BAJA más dos.',
-    'La ganancia mira la campaña: contactamos solo a los primeros N clientes del ranking. En la fórmula del experimento, BAJA más dos genera recompensa y los otros contactos tienen costo.',
-    'Entonces, ordenar mejor clientes que quedan fuera de ese grupo puede mejorar el AUC sin cambiar la ganancia. Por eso miramos ambas métricas.'
-  ],
   inferencia: [
     'No nos quedamos con una sola corrida. Entrenamos cada método 30 veces, cambiando la semilla en cada corrida.',
     'Pareadas significa que usamos la misma lista de semillas para todos los métodos. Comparamos la corrida de un método con la corrida del otro que usó la misma semilla. Así obtenemos 30 diferencias emparejadas.',
@@ -103,7 +98,7 @@ const speeches = {
   ],
   discusion: [
     'Al mirar los ensambles, el método con mayor AUC no siempre es el que da mayor ganancia. En EXP1, la mayor AUC corresponde a forward fill con mediana posterior. La mayor ganancia la comparten Ridge y FF más cero, con unos 295,82 millones.',
-    'En EXP2, ceros directos tiene la mayor AUC y Ridge la mayor ganancia, de unos 297,22 millones. Esto retoma la distinción anterior: el ranking completo y los primeros clientes de la campaña evalúan aspectos diferentes. Son máximos observados, no pruebas de superioridad o equivalencia entre ensambles.'
+    'En EXP2, ceros directos tiene la mayor AUC y Ridge la mayor ganancia, de unos 297,22 millones. El ranking completo y los primeros clientes de la campaña evalúan aspectos diferentes. Son máximos observados, no pruebas de superioridad o equivalencia entre ensambles.'
   ],
   limites: [
     'A partir de estos resultados, hay varias pruebas que pueden ampliar el análisis. La primera es repetir la evaluación en otros meses: por ahora usamos octubre como test. También podemos elegir parámetros para cada método de imputación y comparar con el diseño actual, que reutiliza la configuración elegida sobre NaN. Eso permitiría explorar si una búsqueda específica cambia las conclusiones.',

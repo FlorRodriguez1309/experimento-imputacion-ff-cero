@@ -1,6 +1,6 @@
 # Presentación web del experimento
 
-Versión para exposición oral en 23 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
+Versión para exposición oral en 22 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
 
 ## Uso
 
@@ -9,15 +9,15 @@ Versión para exposición oral en 23 diapositivas. Sitio estático servido por G
 - Diapositiva 6: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
 - Diapositivas 7 y 9: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
 - Diapositiva 8: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
-- Diapositiva 11: dos evaluaciones de los mismos 30 modelos, corridas individuales y ensamble. Reemplaza el gráfico que mostraba una selección de cuatro métodos.
-- Diapositiva 12: comparación pareada por semilla, Wilcoxon y familias de Holm.
-- Diapositiva 13: primer bloque, siete alternativas principales frente a NaN, la octava referencia en la línea cero. EXP1 / EXP2, corridas individuales.
-- Diapositiva 14: los mismos ocho métodos principales, ahora evaluados como ensambles. EXP1 / EXP2 y ganancia / AUC; tabla completa a un clic.
-- Diapositiva 15: segundo bloque, definiciones de cinco métodos adicionales de EXP1 a partir de Forward fill. E4 siempre es FF solo.
-- Diapositivas 16 y 17: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
-- Diapositiva 18: ganancia de las cinco variantes frente al mismo FF solo del primer bloque, con su ganancia media de referencia y tabla con p ajustados.
-- Diapositiva 19: detalle de FF + cero, una de las cinco variantes ya comparadas.
-- Diapositivas 20 a 23: síntesis de AUC y ganancia, conclusiones, próximas pruebas y fuentes, en ese orden. La slide 22 presenta las limitaciones actuales como preguntas para nuevos experimentos.
+- Diapositiva 10: dos evaluaciones de los mismos 30 modelos, corridas individuales y ensamble. Reemplaza el gráfico que mostraba una selección de cuatro métodos.
+- Diapositiva 11: comparación pareada por semilla, Wilcoxon y familias de Holm.
+- Diapositiva 12: primer bloque, siete alternativas principales frente a NaN, la octava referencia en la línea cero. EXP1 / EXP2, corridas individuales.
+- Diapositiva 13: los mismos ocho métodos principales, ahora evaluados como ensambles. EXP1 / EXP2 y ganancia / AUC; tabla completa a un clic.
+- Diapositiva 14: segundo bloque, definiciones de cinco métodos adicionales de EXP1 a partir de Forward fill. E4 siempre es FF solo.
+- Diapositivas 15 y 16: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
+- Diapositiva 17: ganancia de las cinco variantes frente al mismo FF solo del primer bloque, con su ganancia media de referencia y tabla con p ajustados.
+- Diapositiva 18: detalle de FF + cero, una de las cinco variantes ya comparadas.
+- Diapositivas 19 a 22: síntesis de AUC y ganancia, conclusiones, próximas pruebas y fuentes, en ese orden. La slide 21 presenta las limitaciones actuales como preguntas para nuevos experimentos.
 - En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores.
 - `?lectura=1` permite lectura vertical también en una computadora.
 
@@ -56,13 +56,13 @@ El ejemplo didáctico de Ridge se regenera con `python analysis/generar_ejemplo_
 
 ## Clarificaciones de la presentación
 
-La portada identifica a Agustín Bernacchia, Micaela Rocío Rodríguez y Florencia Rodríguez. La primera aparición de E0 y de EXP1/EXP2 incluye su significado completo. La diapositiva de métricas distingue el ranking completo (AUC, BAJA+1/BAJA+2) de la campaña a N fijo (ganancia, recompensa solo para BAJA+2).
+La portada identifica a Agustín Bernacchia, Micaela Rocío Rodríguez y Florencia Rodríguez. La primera aparición de E0 y de EXP1/EXP2 incluye su significado completo.
 
 Los 280 y 361 árboles proceden de selecciones independientes sobre el E0 de cada experimento. Comparar EXP1 y EXP2 no aísla el efecto de los indicadores. Queda propuesta una comparación con y sin indicadores y sus derivados usando los mismos datos, semillas, hiperparámetros, árboles y N. No se ejecutaron nuevas corridas para esta actualización editorial.
 
 ## Speech por diapositiva
 
-El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 23 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las transiciones entre los dos bloques, sus controles y sus tipos de evaluación. Las limitaciones y los experimentos pendientes siguen explícitos.
+El botón **Speech**, junto a **Fuentes**, abre un guion oral para la diapositiva actual. Los 22 guiones están en `speech.js`; los de resultados incorporan la selección visible de experimento y métrica desde `app.js`. Las referencias se mantienen separadas en Fuentes. Los guiones explican las transiciones entre los dos bloques, sus controles y sus tipos de evaluación. Las limitaciones y los experimentos pendientes siguen explícitos.
 
 Las diapositivas muestran ayudas memoria para exponer sin abrir el Speech: train/validación/test, lags y deltas, definición de cada imputación, lectura de gráficos, ensambles, semillas pareadas, Wilcoxon y Holm. Los guiones completos siguen disponibles.
 

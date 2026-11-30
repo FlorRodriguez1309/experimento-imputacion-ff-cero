@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=proximas-pruebas-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=proximas-pruebas-20261130"></script><script defer src="app.js?v=proximas-pruebas-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=sin-metricas-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=sin-metricas-20261130"></script><script defer src="app.js?v=sin-metricas-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -105,12 +105,6 @@
  </div></div>
  <p class="memory-cue"><b>↻ Repite los pasos 2–4 para cada variable durante 5 rondas.</b><br>Usa los valores actualizados; conserva la última imputación de cada faltante.</p>
  <p class="bottom-note">Modelos y donantes de marzo–agosto. Para completar octubre se reutilizan los modelos aprendidos, sin volver a entrenar.</p>
-</section>
-<section id="metricas" data-title="AUC y ganancia" data-source="metrics" class="dark">
- <p class="eyebrow">04 / EVALUACIÓN</p><h2>AUC y ganancia<br>miden cosas distintas</h2>
- <div class="two editorial"><div><h3>Calidad del ranking completo</h3><div class="metric-word">AUC</div><p>Qué tan bien ordena a quienes se dan de baja<br>Incluye BAJA+1 y BAJA+2</p></div><div><h3>Resultado de contactar<br>a los primeros N clientes</h3><div class="metric-word accent">Ganancia</div><p>Solo BAJA+2 genera recompensa<br>Los demás contactos tienen costo</p></div></div>
- <p class="memory-cue"><b>Por contacto:</b> BAJA+2 aporta $1.072.500. Cualquier otro contacto cuesta $27.500.</p>
- <p class="bottom-note">Mejorar el ranking puede aumentar el AUC sin encontrar más BAJA+2 entre los clientes contactados. N es la cantidad fija de contactos.</p>
 </section>
 <section id="semillas" data-title="30 modelos, dos formas de evaluar" data-source="metrics">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>30 modelos, dos formas de evaluar</h2>
@@ -214,7 +208,7 @@
  <p class="closing-question">¿Qué cambia al repetirlo en otro mes?</p>
 </section>
 </div></main>
-<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 23</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
+<footer class="bottom-bar"><div class="support-actions"><button id="sources-button">Fuentes</button><button id="speech-button">Speech</button></div><span id="section-label">VALORES FALTANTES</span><div><button id="prev-button" aria-label="Diapositiva anterior">←</button><span id="counter" aria-live="polite">01 / 22</span><button id="next-button" aria-label="Diapositiva siguiente">→</button></div></footer>
 <div class="progress-track"><div id="progress-fill"></div></div>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="Cerrar">×</button></div><div id="dialog-content"></div></dialog>
 <noscript><p class="noscript">Activá JavaScript para la navegación y los gráficos. Los resultados completos están en el <a href="https://agustinberna.github.io/experimentos-colaborativos/consolidado.html">dashboard consolidado</a>.</p></noscript>
