@@ -48,7 +48,7 @@ const speeches = {
   ],
   'forward-fill': [
     'Este es un ejemplo inventado para mostrar cómo funciona, con una variable de un cliente a lo largo de varios meses. En la vista original hay valores conocidos y espacios vacíos.',
-    'Si seleccionamos Forward fill, cada espacio toma el último valor conocido de ese cliente. El primer faltante sigue vacío porque todavía no hay historia. Ese es E4, Forward fill solo. Al seleccionar FF más cero, completamos ese faltante residual con cero: es otro método, una de las cinco variantes que mostraremos después. Por eso FF más cero es distinto de poner cero directamente en todos los faltantes.'
+    'Si seleccionamos Forward fill, cada espacio toma el último valor conocido de ese cliente. El primer faltante sigue vacío porque todavía no hay historia. Ese es E4, Forward fill solo. Al seleccionar FF más cero, completamos ese faltante residual con cero: es otro método, una de las cinco variantes adicionales de FF. Por eso FF más cero es distinto de poner cero directamente en todos los faltantes.'
   ],
   inferencia: [
     'No nos quedamos con una sola corrida. Entrenamos cada método 30 veces, cambiando la semilla en cada corrida.',

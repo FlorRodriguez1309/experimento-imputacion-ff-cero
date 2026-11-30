@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=hipotesis-imputacion-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=hipotesis-imputacion-20261130"></script><script defer src="app.js?v=hipotesis-imputacion-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=orden-forward-fill-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=orden-forward-fill-20261130"></script><script defer src="app.js?v=orden-forward-fill-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -40,13 +40,6 @@
  <div class="method-list"><div><span>E0</span><b>NaN nativo</b><small>Conserva el faltante para que LightGBM lo trate.</small></div><div><span>E4</span><b>Forward fill solo</b><small>Copia el último valor observado del mismo cliente.</small></div><div><span>E1</span><b>Media</b><small>Completa con el promedio de esa variable en train.</small></div><div><span>E5</span><b>Ridge iterativo</b><small>Regresiones lineales estiman una variable con otras.</small></div><div><span>E2</span><b>Mediana</b><small>Usa el valor central de los observados en train.</small></div><div><span>E6</span><b>miceforest</b><small>Árboles y donantes de train completan los faltantes.</small></div><div><span>E3</span><b>Moda</b><small>Usa el valor más frecuente de esa variable en train.</small></div><div><span>E7</span><b>Ceros directos</b><small>Pone 0 en cada faltante base, sin buscar historia.</small></div></div>
  <p class="memory-cue"><b>Primero:</b> estos ocho métodos en EXP1 y EXP2.<br><b>Después:</b> cinco variantes adicionales de FF, solo en EXP1.</p>
  <p class="bottom-note">Imputamos las variables base, construimos lags y deltas y entrenamos LightGBM. E4 siempre significa Forward fill solo.</p>
-</section>
-<section id="forward-fill" data-title="Forward fill en acción" data-source="ff">
- <p class="eyebrow">03 / MÉTODOS</p><h2>Primero, la historia<br>del mismo cliente</h2>
- <div class="demo-toolbar"><span>Ejemplo ilustrativo</span><div class="segmented" role="group" aria-label="Paso de imputación"><button data-demo="0" aria-pressed="true">Original</button><button data-demo="1" aria-pressed="false">Forward fill</button><button data-demo="2" aria-pressed="false">FF + cero</button></div></div>
- <div id="ff-demo" class="ff-demo" aria-live="polite"></div><p id="ff-explanation" class="demo-explanation"></p>
- <p class="memory-cue"><b>E4 = FF solo:</b> arrastra el último dato y deja NaN donde no hay historia.<br><b>FF + cero:</b> una variante adicional que completa esos NaN con 0.</p>
- <p class="bottom-note">Primero comparamos los ocho métodos principales. Más adelante evaluamos FF + cero y otras cuatro variantes frente a FF solo.</p>
 </section>
 <section id="ridge" data-title="Ridge iterativo, paso a paso" data-source="ridge" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E5</p>
@@ -153,6 +146,13 @@
   <div><dt>FF límite 2 filas</dt><dd>Arrastramos el último valor conocido hasta <b>dos filas faltantes consecutivas</b> del mismo cliente. La tercera queda faltante.</dd></div>
  </dl>
  <p class="bottom-note">FF + cero aprovecha primero la historia. Ceros directos, del bloque anterior, pone 0 en todos los faltantes sin aplicar FF.</p>
+</section>
+<section id="forward-fill" data-title="Forward fill en acción" data-source="ff">
+ <p class="eyebrow">03 / MÉTODOS</p><h2>Primero, la historia<br>del mismo cliente</h2>
+ <div class="demo-toolbar"><span>Ejemplo ilustrativo</span><div class="segmented" role="group" aria-label="Paso de imputación"><button data-demo="0" aria-pressed="true">Original</button><button data-demo="1" aria-pressed="false">Forward fill</button><button data-demo="2" aria-pressed="false">FF + cero</button></div></div>
+ <div id="ff-demo" class="ff-demo" aria-live="polite"></div><p id="ff-explanation" class="demo-explanation"></p>
+ <p class="memory-cue"><b>E4 = FF solo:</b> arrastra el último dato y deja NaN donde no hay historia.<br><b>FF + cero:</b> una variante adicional que completa esos NaN con 0.</p>
+ <p class="bottom-note">Primero comparamos los ocho métodos principales. Más adelante evaluamos FF + cero y otras cuatro variantes frente a FF solo.</p>
 </section>
 <section id="medianas" data-title="Dos definiciones de mediana" data-source="ff">
  <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>El orden cambia<br>la mediana</h2>

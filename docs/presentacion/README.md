@@ -6,14 +6,14 @@ Versión para exposición oral en 22 diapositivas. Sitio estático servido por G
 
 - Flechas del teclado o de la barra inferior para avanzar y retroceder.
 - Índice para saltar a un tema; Fuentes muestra únicamente las referencias de esa diapositiva.
-- Diapositiva 6: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
-- Diapositivas 7 y 9: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
-- Diapositiva 8: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
-- Diapositiva 10: dos evaluaciones de los mismos 30 modelos, corridas individuales y ensamble. Reemplaza el gráfico que mostraba una selección de cuatro métodos.
-- Diapositiva 11: comparación pareada por semilla, Wilcoxon y familias de Holm.
-- Diapositiva 12: primer bloque, siete alternativas principales frente a NaN, la octava referencia en la línea cero. EXP1 / EXP2, corridas individuales.
-- Diapositiva 13: los mismos ocho métodos principales, ahora evaluados como ensambles. EXP1 / EXP2 y ganancia / AUC; tabla completa a un clic.
-- Diapositiva 14: segundo bloque, definiciones de cinco métodos adicionales de EXP1 a partir de Forward fill. E4 siempre es FF solo.
+- Diapositivas 6 y 8: funcionamiento de Ridge iterativo y miceforest, con parámetros de la corrida y definiciones visibles.
+- Diapositiva 7: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
+- Diapositiva 9: dos evaluaciones de los mismos 30 modelos, corridas individuales y ensamble. Reemplaza el gráfico que mostraba una selección de cuatro métodos.
+- Diapositiva 10: comparación pareada por semilla, Wilcoxon y familias de Holm.
+- Diapositiva 11: primer bloque, siete alternativas principales frente a NaN, la octava referencia en la línea cero. EXP1 / EXP2, corridas individuales.
+- Diapositiva 12: los mismos ocho métodos principales, ahora evaluados como ensambles. EXP1 / EXP2 y ganancia / AUC; tabla completa a un clic.
+- Diapositiva 13: segundo bloque, definiciones de cinco métodos adicionales de EXP1 a partir de Forward fill. E4 siempre es FF solo.
+- Diapositiva 14: original, forward fill y FF + cero, sobre un ejemplo ilustrativo.
 - Diapositivas 15 y 16: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
 - Diapositiva 17: ganancia de las cinco variantes frente al mismo FF solo del primer bloque, con su ganancia media de referencia y tabla con p ajustados.
 - Diapositiva 18: detalle de FF + cero, una de las cinco variantes ya comparadas.
