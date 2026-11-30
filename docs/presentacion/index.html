@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-grafico-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-grafico-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=mice-pasos-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=mice-pasos-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -70,17 +70,25 @@
 </section>
 <section id="miceforest" data-title="miceforest, árboles y donantes" data-source="miceforest" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E6</p><h2>miceforest</h2>
- <p class="lead">Completa variables por turnos con árboles LightGBM y valores observados del entrenamiento.</p>
+ <p class="lead">Ejemplo: completar un <b>saldo faltante</b> usando las otras variables del cliente.</p>
  <div class="two method-columns"><ol class="method-steps">
-  <li><b>Aprender con todo train</b><p>Usa marzo–agosto y las variables base. Arranca con valores observados sorteados y ajusta un modelo por variable y ronda.</p></li>
-  <li><b>Buscar cinco donantes</b><p>Para cada faltante, busca cinco filas observadas con una predicción parecida para esa variable.</p></li>
-  <li><b>Copiar un valor observado</b><p>Elige al azar uno de esos cinco donantes y copia su valor real. Repite el proceso durante 5 rondas.</p></li>
+  <li><b>Rellenar una vez para arrancar</b><p>Cada faltante recibe <b>al azar</b> un valor observado de esa misma variable en train.</p></li>
+  <li><b>Aprender y predecir el saldo</b><p>LightGBM aprende con <b>saldos realmente observados</b>. Las otras variables pueden estar observadas o rellenadas. Luego predice el saldo faltante.</p></li>
+  <li><b>Buscar cinco donantes</b><p>También predice el saldo de las filas de train con saldo conocido. Busca las <b>5 predicciones más cercanas a la del cliente incompleto</b>.</p></li>
+  <li><b>Copiar el saldo de uno</b><p>Sortea uno de esos cinco donantes y copia su <b>saldo observado</b>.</p></li>
  </ol><div class="method-glossary">
-  <h3>Árboles y donantes</h3><p><b>LightGBM</b><br>Aprende relaciones no lineales e interacciones. Usamos 100 iteraciones de boosting por variable y ronda.</p>
-  <p><b>Donante</b><br>Una fila de train que tiene observado el valor que queremos completar.</p>
-  <p class="method-definition">Guardamos modelos y donantes para completar octubre sin volver a entrenar.</p>
+  <h3>¿Para qué sirve el arranque?</h3><p>Un consumo provisional ayuda a estimar saldo. Ese saldo actualizado puede ayudar luego a completar consumo.</p>
+  <div class="mice-donor-example">
+   <table aria-label="Ejemplo inventado de selección de un donante para imputar saldo">
+    <caption>Ejemplo inventado · saldos en pesos</caption>
+    <thead><tr><th scope="col">Registro</th><th scope="col">Saldo<br>predicho</th><th scope="col">Saldo<br>observado</th></tr></thead>
+    <tbody><tr><th scope="row">Cliente a<br>completar</th><td>$100.000</td><td>Falta</td></tr><tr><th scope="row">Uno de los<br>5 donantes</th><td>$101.000</td><td><b>$110.000</b></td></tr></tbody>
+   </table>
+   <p class="mice-donor-result">Si sale elegido ese donante,<br><b>imputamos $110.000</b>.</p>
+  </div>
  </div></div>
- <p class="bottom-note">MICE: imputación por ecuaciones encadenadas. En esta corrida generamos un solo dataset imputado por método. Las 30 semillas corresponden al predictor final.</p>
+ <p class="memory-cue"><b>↻ Repite los pasos 2–4 para cada variable durante 5 rondas.</b><br>Usa los valores actualizados; conserva la última imputación de cada faltante.</p>
+ <p class="bottom-note">Modelos y donantes de marzo–agosto. Para completar octubre se reutilizan los modelos aprendidos, sin volver a entrenar.</p>
 </section>
 <section id="metricas" data-title="AUC y ganancia" data-source="metrics" class="dark">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>AUC y ganancia<br>miden cosas distintas</h2>
