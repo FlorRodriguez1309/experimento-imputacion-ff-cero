@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=mice-pasos-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=mice-pasos-20261130"></script><script defer src="app.js?v=datos-locales-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=inferencia-clara-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=inferencia-clara-20261130"></script><script defer src="app.js?v=inferencia-clara-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -98,8 +98,9 @@
 </section>
 <section id="inferencia" data-title="Cómo contrastamos" data-source="stats">
  <p class="eyebrow">04 / EVALUACIÓN</p><h2>30 semillas pareadas</h2>
- <p class="lead inference-lead"><b>Semilla:</b> controla el azar del entrenamiento.<br><b>Pareado:</b> método y control con la misma semilla. Obtenemos 30 diferencias.</p>
- <div class="stat-flow"><div><b>Wilcoxon</b><span>Evalúa diferencias sistemáticas según su signo y orden por tamaño. Es bilateral.</span></div><div><b>Holm</b><span>Ajusta los p-valores por comparar varios métodos. Controla falsas alarmas.</span></div><div><b>α = 0,05</b><span>p Holm &lt; 0,05: evidencia de diferencia bajo los supuestos del test.</span></div></div>
+ <p class="lead inference-lead"><b>30 corridas por método.</b> Cambiamos la semilla: el número que controla el azar del entrenamiento.</p>
+ <p class="lead inference-lead"><b>Comparación pareada.</b> Usamos la misma lista de semillas para todos los métodos. Comparamos las corridas con la misma semilla y obtenemos <b>30 diferencias emparejadas</b>.</p>
+ <div class="stat-flow"><div><b>Wilcoxon</b><span>Considera la dirección y el tamaño relativo de las diferencias, no solo cuántas veces gana cada método.</span><span><strong>Bilateral:</strong> puede detectar mejoras o empeoramientos.</span></div><div><b>Holm</b><span>Ajusta los valores p al comparar varios métodos. Así controla el riesgo de declarar diferencias significativas por azar.</span></div><div><b>α = 0,05</b><span>p Holm &lt; 0,05: evidencia de diferencia bajo los supuestos del test.</span></div></div>
  <div class="comparison-line"><b>vs. NaN</b><span>12 alternativas en EXP1 / 7 en EXP2</span></div><div class="comparison-line"><b>vs. FF</b><span>5 extensiones en EXP1</span></div>
  <p class="bottom-note">Las semillas comparten clientes y mes. Los contrastes no prueban diferencias entre ensambles ni generalización temporal.</p>
 </section>

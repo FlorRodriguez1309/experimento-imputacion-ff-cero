@@ -59,6 +59,8 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
 #ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}
 #inferencia .inference-lead{font-size:25px;line-height:1.45}
+#inferencia .inference-lead+.inference-lead{margin-top:15px}
+#inferencia .inference-lead b,#inferencia .stat-flow strong{font-weight:600;color:var(--ink)}
 #inferencia .stat-flow{margin:32px 0 24px;gap:50px}
 #inferencia .stat-flow span{font-size:24px;line-height:1.4}
 #inferencia .comparison-line{padding:20px 0;font-size:24px}
