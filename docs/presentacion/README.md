@@ -18,6 +18,8 @@ Versión para exposición oral en 22 diapositivas. Sitio estático servido por G
 
 No necesita servidor de aplicación, cuenta del visitante, ni conexiones a CDN. Incluye reveal.js 5.2.1 y su licencia MIT en `vendor/`. Los enlaces a fuentes abren sitios externos.
 
+También se puede abrir `index.html` directamente como archivo local, conservando la carpeta completa. Los gráficos leen los resultados incluidos en el HTML y no dependen de una petición `fetch`, que falla con archivos `file://` en algunos navegadores.
+
 ## Datos y alcance
 
 `resultados.json` es una copia del JSON embebido en `docs/consolidado.html` del repositorio AgustinBerna/experimentos-colaborativos, commit `3dea9a76a3fdf2afeab1c5fee8fa620d4bfcce45`. Contiene 26 combinaciones método/familia, 780 evaluaciones por semilla y 294 contrastes. No contiene filas del dataset ni predicciones por cliente. `evidencia/procedencia.json` conserva el manifiesto publicado de fuentes y controles. La extracción se hizo con `json.loads` sobre el elemento `script#data`, sin modificar métricas.
@@ -35,12 +37,15 @@ Desde la raíz, con las dependencias científicas del experimento:
 ```sh
 python analysis/verificar_presentacion.py
 python analysis/verificar_presentacion.py --panel /ruta/panel_2019.parquet
+python analysis/actualizar_datos_presentacion.py --check
 python -m http.server 8765 --directory docs
 ```
 
 Abrir `http://localhost:8765/presentacion/`. El script recalcula los 294 contrastes desde las métricas por semilla y verifica los 26 resúmenes. La opción `--panel` solo imprime agregados de la auditoría temporal. No reentrena modelos ni recalcula predicciones de ensambles.
 
 Si se actualizan resultados, hay que revisar también las cifras destacadas en `index.html` y los textos de `app.js`, conservar la versión fuente y volver a verificar. Esta página representa una versión fija del trabajo.
+
+Después de actualizar `resultados.json`, ejecutar `python analysis/actualizar_datos_presentacion.py` para regenerar el bloque de datos del HTML. La opción `--check` comprueba que ambas copias sean idénticas, sin recalcular ni modificar las métricas.
 
 El ejemplo didáctico de Ridge se regenera con `python analysis/generar_ejemplo_ridge.py` (numpy, scikit-learn 1.9.1 y matplotlib). Produce los SVG de `assets/` y un JSON con los datos simulados y las estimaciones por ronda. Verifica que la secuencia reconstruida coincida con `IterativeImputer.transform` y que los valores observados se conserven. La regresión del gráfico usa una predictora; las regresiones del experimento usaron 25.
 

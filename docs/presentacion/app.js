@@ -86,4 +86,14 @@ function resultsTable(family,methods,withTests=false){const heads=['Método','AU
 function showDetail(row){const s=summary(row.family,row.method);showDialog(labels[row.method],`<p>${row.family} · ${data.families[row.family].trees} árboles · N=${fmt(s.n,0)}</p>${row.kind==='gain-delta'?`<p>Diferencia media de ganancia frente a ${labels[row.reference]}: <b>${signed(row.value,3)} M$</b>.<br>Wilcoxon pareado por semilla, p Holm=<b>${fmt(row.p,6)}</b>.</p>`:''}${resultsTable(row.family,[row.method])}<p>El contraste por semilla no es un test de diferencias entre ensambles.</p>`);}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-detail]');if(!b)return;if(b.dataset.go)go(slides.findIndex(s=>s.id===b.dataset.go));if(b.dataset.index){$('#detail-dialog').close();go(Number(b.dataset.index));}if(b.dataset.demo)demo(Number(b.dataset.demo));if(b.dataset.familyChart){chartFamily=b.dataset.familyChart;renderGain();}if(b.dataset.ensembleFamily){ensembleFamily=b.dataset.ensembleFamily;renderEnsemble();}if(b.dataset.ensembleMetric){ensembleMetric=b.dataset.ensembleMetric;renderEnsemble();}if(b.dataset.detail)showDetail(JSON.parse(b.dataset.detail));if(b.dataset.table&&data)showDialog('Resultados completos',b.dataset.table==='ff'?resultsTable('EXP1',['E0','E4',...ffMethods],true):resultsTable('EXP1',baseMethods)+resultsTable('EXP2',baseMethods));if(b.dataset.dialog==='bibliography')showDialog('Bibliografía',sources('bibliography'));if(b.dataset.dialog==='historical'&&data)showDialog('Histórico marzo–junio',`<p>Ventana diferente. Los scripts declaran 280 árboles y N=4.323, pero falta una identidad completa de la corrida. No se mezcla con EXP1 o EXP2.</p>${resultsTable('HIST_MJ',['E0','E4','FF_IND','FF_MED_POST','FF_LIMIT2ROWS'])}`);});
 document.addEventListener('keydown',e=>{if(e.target.closest('[data-detail]')&&['Enter',' '].includes(e.key)){e.preventDefault();showDetail(JSON.parse(e.target.closest('[data-detail]').dataset.detail));}});
-fetch('resultados.json').then(r=>{if(!r.ok)throw Error('No se pudo cargar resultados.json');return r.json();}).then(d=>{data=d;renderGain();renderEnsemble();renderFF();renderSeeds();document.body.dataset.loaded='true';}).catch(e=>{$$('.chart').forEach(el=>el.innerHTML='<p class="error-note">No se pudieron cargar los datos. Recargá la página o abrí el dashboard desde Fuentes.</p>');console.error(e);});
+// Keep results in the document so charts also work when index.html is opened via file://.
+try {
+ const embeddedResults=$('#presentation-data');
+ if(!embeddedResults)throw Error('Faltan los resultados incluidos en la presentación');
+ data=JSON.parse(embeddedResults.textContent);
+ renderGain();renderEnsemble();renderFF();renderSeeds();
+ document.body.dataset.loaded='true';
+} catch(e) {
+ $$('.chart').forEach(el=>el.innerHTML='<p class="error-note">No se pudieron leer los resultados incluidos en esta versión. Abrí la presentación publicada o el dashboard desde Fuentes.</p>');
+ console.error(e);
+}
