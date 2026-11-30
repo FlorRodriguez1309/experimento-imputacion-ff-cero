@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-nombres-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-saldo-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ridge-25-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ridge-25-20261130"></script><script defer src="app.js?v=ridge-ejemplo-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -52,14 +52,27 @@
  </div>
  <div class="ridge-key"><div><h3>Regularización</h3><p>Penaliza pesos muy grandes (cuánto influye cada variable) para no ajustar tanto al ruido de train.</p></div><div><h3>Qué guardamos</h3><p><b>Escalador:</b> promedios y desvíos de train.<br><b>Imputador:</b> regresiones y variables de cada paso.</p></div><div><h3>Aplicación a octubre</h3><p>Reutilizamos el escalador y toda la secuencia aprendida, sin volver a entrenar.</p></div></div>
 </section>
-<section id="ridge-ejemplo" data-title="Ridge: estimar el saldo faltante" data-source="ridge-example" class="method-detail">
- <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Estimamos el saldo faltante</h2>
- <p class="lead">Para un registro: <b>consumo conocido = 91,3 → saldo faltante = ?</b><br>Ejemplo con dos variables, en miles de pesos.</p>
+<section id="ridge-25" data-title="Ridge: 25 variables juntas" data-source="ridge" class="method-detail">
+ <p class="eyebrow">03 / MÉTODOS · E5 · CÓMO SE CONFIGURÓ LA CORRIDA</p><h2>25 variables, una sola estimación</h2>
+ <p class="lead">La tabla tiene <b>150 variables base</b>. Para estimar una —por ejemplo, saldo—<br>se eligen <b>25 de las otras 149</b> y se usan juntas.</p>
+ <div class="ridge25-flow" role="group" aria-label="25 valores del mismo registro entran juntos a una regresión, que produce un único saldo estimado">
+  <div class="ridge25-input"><span class="ridge-stage-label">01 / ENTRADAS</span><h3>25 valores del<br>mismo registro</h3><ol class="predictor-grid" aria-label="Las 25 variables predictoras elegidas"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li><li>07</li><li>08</li><li>09</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li></ol><p>Cada casillero es una variable elegida, con su valor observado o ya imputado.</p></div>
+  <div class="ridge-connector" aria-hidden="true">→</div>
+  <div class="ridge25-model"><span class="ridge-stage-label">02 / COMBINACIÓN</span><h3>Una regresión<br>con las 25 juntas</h3><p>Aprende un <b>peso para cada variable</b> usando filas con saldo observado.</p><p>Combina los 25 valores según esos pesos y suma un término inicial.</p></div>
+  <div class="ridge-connector" aria-hidden="true">→</div>
+  <div class="ridge25-output"><span class="ridge-stage-label">03 / SALIDA</span><h3>Un saldo<br>estimado</h3><p>Una única predicción para ese registro en esa ronda.</p><p><b>No se elige entre 25 saldos.</b></p></div>
+ </div>
+ <div class="ridge25-equation"><p>predicción = base + peso₁ × valor₁ + … + peso₂₅ × valor₂₅</p><small>Los pesos indican cuánto influye cada variable. El cálculo se hace en la escala estandarizada.</small></div>
+ <p class="memory-cue"><b>Después sigue con las demás variables y repite las rondas.</b> Queda la última estimación de cada faltante, convertida a su unidad original.</p>
+</section>
+<section id="ridge-ejemplo" data-title="Ridge: ejemplo simplificado de dos variables" data-source="ridge-example" class="method-detail">
+ <p class="eyebrow">03 / MÉTODOS · E5 · EJEMPLO SIMULADO</p><h2>Ejemplo simplificado: dos variables</h2>
+ <p class="lead"><b>Estimamos el saldo faltante. El consumo ya lo conocemos.</b><br>Esta ilustración usa una sola predictora: consumo → saldo.</p>
  <div class="ridge-example-grid">
   <figure><h3>Usamos el consumo para estimar saldo</h3><img src="assets/ridge-regresion.svg?v=saldo-20261130" width="660" height="425" alt="Cada punto gris es otro registro de cliente y mes con consumo y saldo conocidos. El círculo vacío y el rombo naranja corresponden al mismo registro incompleto: consumo conocido de 91,3 y saldo faltante. El círculo muestra su saldo inicial de 101,1 y el rombo, su saldo estimado de 161,5."><figcaption><b>Grises:</b> otros registros con ambos datos conocidos.<br><b>Círculo y rombo:</b> el mismo registro incompleto, con el saldo inicial y el saldo estimado.</figcaption></figure>
   <figure><h3>Seguimos ese mismo saldo faltante</h3><img src="assets/ridge-rondas.svg?v=saldo-20261130" width="660" height="425" alt="El saldo del registro incompleto comienza una sola vez en la mediana 101,1. Tras las rondas 1 a 4 vale 157,6; 161,4; 161,5 y 161,5. Su consumo conocido sigue siendo 91,3 durante todo el proceso. Queda el saldo estimado de la ronda 4."><figcaption>Su <b>consumo sigue en 91,3</b> durante todo el proceso. Lo que cambia es el <b>saldo estimado</b>; queda el último valor: <b>161,5</b>.</figcaption></figure>
  </div>
- <p class="memory-cue"><b>Mediana de train → una sola vez al iniciar.</b> Después usamos las estimaciones actualizadas, sin reiniciar con la mediana. Este ejemplo se detuvo tras 4 rondas.</p>
+ <p class="memory-cue"><b>Este gráfico usa 1 predictora; la corrida usa 25 juntas.</b><br>Mediana solo al inicio → estimaciones actualizadas por ronda → último saldo estimado.</p>
 </section>
 <section id="miceforest" data-title="miceforest, árboles y donantes" data-source="miceforest" class="method-detail">
  <p class="eyebrow">03 / MÉTODOS · E6</p><h2>miceforest</h2>

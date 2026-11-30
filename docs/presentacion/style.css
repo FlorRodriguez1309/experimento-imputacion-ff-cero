@@ -115,7 +115,32 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .ridge-example-grid figcaption b{font-weight:600;color:var(--ink)}
 #ridge-ejemplo .lead{font-size:26px}
 #ridge-ejemplo .memory-cue{font-size:22px;margin-top:24px;padding-top:18px}
+.ridge25-flow{display:grid;grid-template-columns:1.05fr 45px 1.25fr 45px .9fr;gap:22px;align-items:center;margin-top:32px}
+.ridge25-flow h3{font-size:30px;line-height:1.2;margin-bottom:20px}
+.ridge25-flow p{font-size:22px;line-height:1.4;color:var(--muted)}
+.ridge25-flow p b{font-weight:600;color:var(--ink)}
+.ridge25-flow p+p{margin-top:22px}
+.predictor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;list-style:none;margin:0 0 16px;padding:0}
+.predictor-grid li{border:1px solid var(--line);background:var(--sand);text-align:center;padding:8px 0;font-size:21px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ridge25-input>p{font-size:19px}
+.ridge25-model{padding:28px;background:var(--sand);border-top:3px solid var(--accent)}
+.ridge25-output h3{color:var(--accent);font-size:39px}
+.ridge25-equation{margin-top:26px;padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ridge25-equation p{font-size:27px;font-weight:500}
+.ridge25-equation small{display:block;color:var(--muted);font-size:18px;margin-top:8px}
+#ridge-25 .lead{font-size:26px}
+#ridge-25 .memory-cue{border:0;margin-top:18px;padding-top:0;font-size:22px}
 @media(max-width:700px){
+ .ridge25-flow{grid-template-columns:1fr;gap:22px}
+ .ridge25-flow h3{font-size:24px}
+ .ridge25-flow p{font-size:20px}
+ .ridge25-input>p{font-size:18px}
+ .ridge25-model{padding:24px}
+ .ridge25-output h3{font-size:29px}
+ .ridge25-equation p{font-size:22px}
+ .ridge25-equation small{font-size:17px}
+ #ridge-25 .lead{font-size:21px}
+ #ridge-25 .memory-cue{font-size:18px}
  .native-missing{padding:18px;margin-top:26px}
  .reveal .native-missing h3{font-size:18px}
  .reveal .native-missing p{font-size:18px}
