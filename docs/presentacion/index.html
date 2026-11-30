@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=inferencia-umbral-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=inferencia-umbral-20261130"></script><script defer src="app.js?v=inferencia-clara-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=metodos-config-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=metodos-config-20261130"></script><script defer src="app.js?v=ganancia-interpretacion-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -48,7 +48,15 @@
  <p class="bottom-note">Otras extensiones: indicadores, mediana previa, mediana posterior y límite de dos filas.</p>
 </section>
 <section id="ridge" data-title="Ridge iterativo, paso a paso" data-source="ridge" class="method-detail">
- <p class="eyebrow">03 / MÉTODOS · E5</p><h2>Ridge iterativo</h2>
+ <p class="eyebrow">03 / MÉTODOS · E5</p>
+ <div class="method-heading"><div><h2>Ridge iterativo</h2>
+  <p class="method-implementation"><b>Implementación:</b> <code>IterativeImputer</code> con <code>BayesianRidge</code> de scikit-learn.<br>Estandarización previa con <code>StandardScaler</code>.</p>
+ </div><aside class="method-run" aria-label="Configuración de Ridge en nuestra corrida">
+  <h3>En nuestra corrida</h3>
+  <p>Muestra de <b>60.000 registros de cliente y mes</b> de marzo–agosto.</p>
+  <p><b>25 predictoras juntas</b> por variable · <b>hasta 10 rondas</b>.</p>
+  <p>Las predictoras pueden cambiar entre pasos y rondas.</p>
+ </aside></div>
  <p class="lead">Completa una variable, sigue con la siguiente y vuelve a recorrerlas usando los valores actualizados.</p>
  <div class="ridge-flow" role="group" aria-label="Preparar los datos, estimar las variables por turnos, repetir hasta 10 rondas y conservar la última estimación">
   <div class="ridge-stage ridge-prepare"><span class="ridge-stage-label">01 / PREPARAR</span><h3>Una escala común</h3><p>Saldo, edad y operaciones tienen escalas distintas.</p><div class="ridge-formula"><span>valor − promedio</span><span>desvío estándar</span></div><p class="ridge-small"><b>Solo al inicio, rellena los faltantes con la mediana de su variable en train.</b> Luego usa las estimaciones actualizadas.</p></div>
@@ -69,12 +77,19 @@
  <p class="memory-cue"><b>Este gráfico usa 1 predictora; la corrida usa 25 juntas.</b><br>Mediana solo al inicio → estimaciones actualizadas por ronda → último saldo estimado.</p>
 </section>
 <section id="miceforest" data-title="miceforest, árboles y donantes" data-source="miceforest" class="method-detail">
- <p class="eyebrow">03 / MÉTODOS · E6</p><h2>miceforest</h2>
+ <p class="eyebrow">03 / MÉTODOS · E6</p>
+ <div class="method-heading"><div><h2>miceforest</h2>
+  <p class="method-implementation"><b>Implementación:</b> <code>miceforest.ImputationKernel</code>,<br>con modelos <b>LightGBM</b>.</p>
+ </div><aside class="method-run" aria-label="Configuración de miceforest en nuestra corrida">
+  <h3>En nuestra corrida</h3>
+  <p><b>Todas las filas de train</b> de marzo–agosto.</p>
+  <p><b>5 rondas</b> de imputación · <b>100 iteraciones de boosting</b> por variable y ronda.</p>
+ </aside></div>
  <p class="lead">Ejemplo: completar un <b>saldo faltante</b> usando las otras variables del cliente.</p>
  <div class="two method-columns"><ol class="method-steps">
   <li><b>Rellenar una vez para arrancar</b><p>Cada faltante recibe <b>al azar</b> un valor observado de esa misma variable en train.</p></li>
   <li><b>Aprender y predecir el saldo</b><p>LightGBM aprende con <b>saldos realmente observados</b>. Las otras variables pueden estar observadas o rellenadas. Luego predice el saldo faltante.</p></li>
-  <li><b>Buscar cinco donantes</b><p>También predice el saldo de las filas de train con saldo conocido. Busca las <b>5 predicciones más cercanas a la del cliente incompleto</b>.</p></li>
+  <li><b>Buscar cinco donantes · PMM</b><p><b>Predictive mean matching:</b> también predice los saldos conocidos de train y busca las <b>5 predicciones más cercanas a la del cliente incompleto</b>.</p></li>
   <li><b>Copiar el saldo de uno</b><p>Sortea uno de esos cinco donantes y copia su <b>saldo observado</b>.</p></li>
  </ol><div class="method-glossary">
   <h3>¿Para qué sirve el arranque?</h3><p>Un consumo provisional ayuda a estimar saldo. Ese saldo actualizado puede ayudar luego a completar consumo.</p>
@@ -110,7 +125,7 @@
 <section id="ganancia" data-title="Ganancia por semilla" data-source="stats" class="chart-slide">
  <p class="eyebrow">05 / RESULTADOS</p><h2>Ganancia frente a NaN</h2>
  <div class="chart-toolbar"><p>Diferencia media por semilla · millones de pesos</p><div class="segmented" role="group" aria-label="Experimento para ganancia"><button data-family-chart="EXP1" aria-pressed="true">EXP1</button><button data-family-chart="EXP2" aria-pressed="false">EXP2</button></div></div>
- <p class="chart-guide"><b>Cómo leerlo:</b> a la derecha de cero, mayor ganancia. A la izquierda, menor. El p ajustado indica la evidencia del contraste.</p>
+ <p class="chart-guide"><b>Interpretación:</b> <span id="gain-interpretation" aria-live="polite">En EXP1, ninguna alternativa mejora significativamente la ganancia frente a NaN. miceforest sí muestra una caída significativa.</span></p>
  <div id="gain-chart" class="chart" aria-live="polite"></div><p id="gain-takeaway" class="takeaway"></p>
  <p class="bottom-note">El punto indica la diferencia media. p Holm corresponde a Wilcoxon, no a un test de medias.</p>
 </section>

@@ -69,6 +69,19 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 #inferencia .comparison-line strong{font-weight:600;color:var(--ink)}
 .method-detail h2{margin-bottom:22px}
 .method-detail .lead{max-width:1250px;font-size:28px}
+/* Extra implementation details stay secondary to the method diagrams. */
+.reveal .slides>section:is(#ridge,#miceforest){padding-top:40px}
+#ridge .eyebrow,#miceforest .eyebrow{margin-bottom:12px}
+.method-heading{display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:start;margin-bottom:14px}
+.method-heading h2{margin-bottom:12px}
+.reveal .method-implementation{font-size:20px;line-height:1.4;color:var(--muted)}
+.method-implementation b{font-weight:600;color:var(--ink)}
+.method-implementation code{font-size:.92em;white-space:nowrap}
+.method-run{background:var(--sand);border-left:2px solid var(--line);padding:13px 17px}
+.reveal .method-run h3{font-size:18px;letter-spacing:0;margin-bottom:7px}
+.reveal .method-run p{font-size:18px;line-height:1.35;color:var(--muted)}
+.method-run p+p{margin-top:5px}
+.method-run b{font-weight:600;color:var(--ink)}
 .method-columns{grid-template-columns:1.3fr 1fr;gap:65px;margin-top:34px}
 .method-steps{list-style:none;margin:0;padding:0;counter-reset:method-step}
 .method-steps li{position:relative;padding-left:48px;counter-increment:method-step}
@@ -83,8 +96,8 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .method-glossary .method-definition{font-size:22px;padding-top:20px;border-top:1px solid var(--line)}
 #miceforest .lead{font-size:27px}
 #miceforest .lead b,#miceforest .method-steps p b{color:var(--ink);font-weight:600}
-#miceforest .method-columns{grid-template-columns:1.35fr 1fr;gap:44px;margin-top:28px}
-#miceforest .method-steps li+li{margin-top:17px}
+#miceforest .method-columns{grid-template-columns:1.35fr 1fr;gap:44px;margin-top:16px}
+#miceforest .method-steps li+li{margin-top:15px}
 #miceforest .method-steps li>b{font-size:26px;margin-bottom:5px}
 #miceforest .method-steps li p{font-size:23px;line-height:1.35}
 #miceforest .method-glossary{padding-left:34px}
@@ -99,10 +112,12 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .mice-donor-example td:last-child b{color:var(--accent);font-weight:600}
 #miceforest .mice-donor-result{margin-top:15px}
 #miceforest .mice-donor-result b{color:var(--accent)}
-#miceforest .memory-cue{font-size:23px;margin-top:23px;padding-top:17px}
-#miceforest .bottom-note{position:static;margin-top:17px;font-size:17px}
+#miceforest .memory-cue{font-size:23px;margin-top:14px;padding-top:11px}
+#miceforest .bottom-note{position:static;margin-top:9px;font-size:17px}
+#miceforest .mice-donor-example{padding-top:10px;margin-top:10px}
+#miceforest .mice-donor-example th,#miceforest .mice-donor-example td{padding:7px}
 #ridge .lead{font-size:27px}
-.ridge-flow{display:grid;grid-template-columns:1fr 40px 2.15fr 70px 1fr;align-items:start;gap:12px;margin-top:28px}
+.ridge-flow{display:grid;grid-template-columns:1fr 40px 2.15fr 70px 1fr;align-items:start;gap:12px;margin-top:18px}
 .ridge-stage{padding-top:14px}
 .ridge-stage-label{display:block;font-size:15px;font-weight:650;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}
 .ridge-stage h3{font-size:27px;line-height:1.15;letter-spacing:-.5px;margin-bottom:18px}
@@ -128,7 +143,7 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
 .ridge-loop p{position:absolute;inset:13px 75px auto;text-align:center;background:var(--sand);font-size:19px;line-height:1.3}
 .ridge-loop p b{color:var(--accent)}
 .ridge-result>p+p{margin-top:18px}
-.ridge-key{display:grid;grid-template-columns:1.35fr 1.25fr 1fr;gap:32px;border-top:1px solid var(--line);margin-top:25px;padding-top:18px}
+.ridge-key{display:grid;grid-template-columns:1.35fr 1.25fr 1fr;gap:32px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .ridge-key h3{font-size:23px;margin-bottom:9px}
 .ridge-key p{font-size:20px;line-height:1.4;color:var(--muted)}
 .ridge-key p b{font-weight:600;color:var(--ink)}
@@ -168,6 +183,13 @@ body.read-mode{overflow:auto!important;height:auto!important}.read-mode .reveal{
  #inferencia .comparison-line{display:block}
  #inferencia .comparison-line>b{display:block;width:auto;margin-bottom:7px}
  .method-detail .lead{font-size:21px}
+ .method-heading{grid-template-columns:1fr;gap:18px;margin-bottom:22px}
+ .method-heading h2{margin-bottom:14px}
+ .reveal .method-implementation{font-size:17px}
+ .method-implementation code{white-space:normal;overflow-wrap:anywhere}
+ .method-run{padding:14px 16px}
+ .reveal .method-run h3,.reveal .method-run p{font-size:17px}
+ #ridge .eyebrow,#miceforest .eyebrow{margin-bottom:24px}
  .method-columns{grid-template-columns:1fr;gap:28px;margin-top:28px}
  .method-steps li{padding-left:34px}
  .method-steps li::before{font-size:15px}
