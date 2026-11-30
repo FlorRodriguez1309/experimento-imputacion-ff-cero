@@ -71,10 +71,20 @@ body:not(.read-mode) #variantes .chart{height:350px}
 .ff-variant-definitions dt span{font-size:21px;font-weight:400;color:var(--muted)}
 .ff-variant-definitions dd{margin:0;font-size:24px;line-height:1.4;color:var(--muted)}
 .ff-variant-definitions dd b{font-weight:600;color:var(--ink)}
-#limite .calendar-demo>div{align-self:stretch}
-#limite .calendar-demo>div>span{display:block;min-height:47px}
-#limite .calendar-demo .unfilled b{color:var(--muted)}
-@media(max-width:700px){#variantes-metodos .lead{font-size:20px}.ff-variant-definitions{margin-top:22px}.ff-variant-definitions>div{grid-template-columns:1fr;gap:8px;padding:18px 0}.ff-variant-definitions dt{font-size:22px}.ff-variant-definitions dt span{font-size:18px}.ff-variant-definitions dd{font-size:19px}#limite .calendar-demo{flex-wrap:wrap;gap:12px}#limite .calendar-demo>div{flex:1 1 40%}#limite .calendar-demo .gap{display:none}}
+#medianas .number-sequence span{min-width:98px;text-align:center}
+#medianas .number-sequence .missing{background:transparent;color:var(--muted);outline:1px dashed var(--line);outline-offset:-1px}
+#medianas .median-explanation{font-size:21px;margin-top:5px}
+#limite h2{margin-bottom:28px}
+#limite .lead{max-width:1150px}
+.reveal .ff-limit-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:38px 0 30px;font-size:27px}
+.reveal .ff-limit-table th,.reveal .ff-limit-table td{text-align:center;padding:21px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.reveal .ff-limit-table th:first-child{width:24%;text-align:left;font-size:24px;font-weight:600}
+.ff-limit-table thead th{font-size:25px;font-weight:600}
+.ff-limit-table td{font-size:44px;font-weight:600}
+.ff-limit-table small{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:8px}
+.ff-limit-table .missing{color:var(--muted)}
+.ff-limit-table .filled{color:var(--accent);background:#ede0d3}
+@media(max-width:700px){#variantes-metodos .lead{font-size:20px}.ff-variant-definitions{margin-top:22px}.ff-variant-definitions>div{grid-template-columns:1fr;gap:8px;padding:18px 0}.ff-variant-definitions dt{font-size:22px}.ff-variant-definitions dt span{font-size:18px}.ff-variant-definitions dd{font-size:19px}#medianas .number-sequence{gap:8px}#medianas .number-sequence span{min-width:0;flex:1;padding:10px 8px;font-size:27px}#medianas .median-explanation{font-size:17px}.reveal .ff-limit-table{margin:24px 0}.reveal .ff-limit-table th,.reveal .ff-limit-table td{padding:14px 3px}.reveal .ff-limit-table th:first-child{width:23%;font-size:15px}.ff-limit-table thead th{font-size:15px}.ff-limit-table td{font-size:25px}.ff-limit-table small{font-size:12px;margin-top:6px}}
 #familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
 #ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}

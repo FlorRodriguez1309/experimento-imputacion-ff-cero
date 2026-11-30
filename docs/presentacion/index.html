@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ff-orden-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ff-orden-20261130"></script><script defer src="app.js?v=ff-orden-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=medianas-limite-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=medianas-limite-20261130"></script><script defer src="app.js?v=medianas-limite-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -150,13 +150,22 @@
 </section>
 <section id="medianas" data-title="Dos definiciones de mediana" data-source="ff">
  <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>El orden cambia<br>la mediana</h2>
- <div class="two median-columns"><div><h3>Mediana previa</h3><p>Valores observados de train</p><div class="number-sequence"><span>0</span><span>100</span></div><div class="median-result">Mediana <b>50</b></div></div><div><h3>Mediana posterior</h3><p>Train después de forward fill</p><div class="number-sequence"><span>0</span><span class="filled">0</span><span class="filled">0</span><span>100</span></div><div class="median-result">Mediana <b class="accent">0</b></div></div></div>
+ <div class="two median-columns">
+  <div><h3>Mediana previa</h3><p>Train antes de forward fill</p><div class="number-sequence"><span>0</span><span class="missing">NaN</span><span class="missing">NaN</span><span>100</span></div><div class="median-result">Mediana <b>50</b></div><p class="median-explanation">Ignoramos los NaN: usamos solo 0 y 100.</p></div>
+  <div><h3>Mediana posterior</h3><p>Train después de forward fill</p><div class="number-sequence"><span>0</span><span class="filled">0</span><span class="filled">0</span><span>100</span></div><div class="median-result">Mediana <b class="accent">0</b></div><p class="median-explanation">FF copia el 0 en los dos faltantes.</p></div>
+ </div>
  <p class="takeaway">El arrastre repite valores y cambia la mediana.<br>Ambas variantes completan lo que queda faltante después de FF.</p><p class="bottom-note">Medianas calculadas en train. Ejemplo ilustrativo. La mediana posterior es el control compartido de FF + cero.</p>
 </section>
-<section id="limite" data-title="Dos filas no garantizan dos meses" data-source="audit">
- <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>Dos filas consecutivas</h2><p class="lead">Una variable de un mismo cliente. El límite cuenta filas faltantes, no meses.</p>
- <div class="calendar-demo" aria-label="Ejemplo: enero tiene 80; mayo, octubre y noviembre están faltantes. El límite de dos filas rellena mayo y octubre con 80, pero noviembre queda como NaN."><div><small>Enero</small><b>80</b><span>Observado</span></div><span class="gap">4 meses</span><div><small>Mayo</small><b class="accent">80</b><span>1.ª fila faltante<br>Se rellena</span></div><span class="gap">5 meses</span><div><small>Octubre</small><b class="accent">80</b><span>2.ª fila faltante<br>Se rellena</span></div><span class="gap">1 mes</span><div class="unfilled"><small>Noviembre</small><b>NaN</b><span>3.ª fila faltante<br>No se rellena</span></div></div>
- <p class="takeaway">La tercera fila faltante ya no recibe el valor arrastrado.</p><p class="bottom-note">Secuencia ilustrativa. En el panel real hay 53 saltos entre registros de más de un mes; la auditoría detectó valores arrastrados con nueve meses de antigüedad.</p>
+<section id="limite" data-title="FF con límite de dos filas" data-source="audit">
+ <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>FF con límite de dos filas</h2><p class="lead">Copiamos el último saldo conocido solo en los <b>dos primeros faltantes seguidos</b> de cada cliente.</p>
+ <table class="ff-limit-table" aria-label="Saldo de un mismo cliente antes y después de aplicar Forward fill con límite de dos filas">
+  <thead><tr><th scope="col">Un mismo cliente</th><th scope="col">Enero<small>Dato observado</small></th><th scope="col">Mayo<small>1.er faltante</small></th><th scope="col">Octubre<small>2.º faltante</small></th><th scope="col">Noviembre<small>3.er faltante</small></th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Saldo original</th><td>80</td><td class="missing">NaN</td><td class="missing">NaN</td><td class="missing">NaN</td></tr>
+   <tr><th scope="row">Con FF límite 2</th><td>80</td><td class="filled">80<small>Copia enero</small></td><td class="filled">80<small>Copia enero</small></td><td class="missing">NaN<small>Límite alcanzado</small></td></tr>
+  </tbody>
+ </table>
+ <p class="takeaway">Se copia 80 dos veces. El tercer faltante queda como NaN.<br>FF sin límite también rellenaría noviembre con 80.</p><p class="bottom-note">Ejemplo ilustrativo. Contamos filas disponibles del cliente: mayo y octubre son dos filas faltantes, aunque haya meses sin registros.</p>
 </section>
 <section id="variantes" data-title="Variantes de Forward fill" data-source="stats" class="chart-slide">
  <p class="eyebrow">05 / RESULTADOS</p><h2>¿Podemos mejorar Forward fill?</h2>

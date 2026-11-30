@@ -85,12 +85,13 @@ const speeches = {
     'En las comparaciones por semilla encontramos mejora de AUC frente a forward fill solo, pero no una mejora concluyente de ganancia. Ese es el alcance del resultado: el AUC mejora, pero no podemos afirmar una ventaja económica con estos tests.'
   ],
   medianas: [
-    'Encontramos que calcular la mediana antes o después del forward fill produce dos tratamientos distintos. Este ejemplo muestra por qué: si los valores observados son cero y cien, la mediana es cincuenta.',
+    'Encontramos que calcular la mediana antes o después del forward fill produce dos tratamientos distintos. Las dos columnas muestran los mismos cuatro registros: antes del relleno tenemos cero, NaN, NaN y cien. Para calcular la mediana previa ignoramos los dos NaN y usamos solo los valores observados, cero y cien. La mediana es cincuenta.',
     'Si después del arrastre tenemos tres ceros y un cien, la mediana pasa a cero. Ambas opciones usan datos de entrenamiento, pero una resume los valores observados y la otra el panel después del relleno. En las dos variantes, usamos la mediana elegida para completar los faltantes que quedan después de Forward fill. Conservamos las dos variantes y usamos la mediana posterior como control compartido de FF más cero.'
   ],
   limite: [
-    'El límite de dos en el código significa dos filas faltantes consecutivas. Si los registros fueran de meses consecutivos, podría parecer un límite de dos meses, pero hay clientes con huecos en su historia.',
-    'En este ejemplo ilustrativo, enero tiene el valor observado 80. Mayo es la primera fila faltante y octubre es la segunda: ambas reciben 80 aunque hayan pasado varios meses. Noviembre es la tercera fila faltante consecutiva y queda como NaN. En el panel real hay 53 saltos entre registros de más de un mes. Por eso lo llamamos límite de dos filas. Un límite de dos meses exigiría otra implementación y una nueva evaluación.'
+    'Esta variante limita cuántos faltantes seguidos puede completar Forward fill. La tabla muestra el saldo de un mismo cliente en cuatro registros ordenados por fecha. Arriba están los datos originales: ochenta en enero y tres NaN. Abajo vemos el resultado con límite de dos filas.',
+    'Mayo es el primer faltante y octubre es el segundo. Los dos reciben el ochenta observado en enero. Noviembre es el tercer faltante seguido y queda como NaN. Haber rellenado mayo y octubre no reinicia el conteo: solo se permiten dos rellenos desde el último valor observado. Con Forward fill sin límite, noviembre también recibiría ochenta.',
+    'El código cuenta filas disponibles de cada cliente, aunque haya meses sin registros. Por eso mayo y octubre cuentan como dos filas faltantes, aunque hayan pasado nueve meses desde enero. En el panel real hay 53 saltos entre registros de más de un mes y la auditoría detectó valores arrastrados con nueve meses de antigüedad. Un límite de dos meses exigiría otra implementación y una nueva evaluación.'
   ],
   semillas: [
     'Cada punto muestra la ganancia de una de las 30 corridas. El punto destacado marca el promedio. Así podemos ver que un mismo método no da exactamente el mismo resultado cuando cambia la aleatoriedad del modelo.',
