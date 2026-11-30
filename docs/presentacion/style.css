@@ -63,6 +63,18 @@ body:not(.read-mode) #variantes .chart{height:350px}
 #variantes .takeaway{font-size:24px;line-height:1.35;font-weight:400;letter-spacing:0;margin-top:18px}
 #variantes .takeaway b{font-weight:650}
 @media(max-width:700px){#variantes .takeaway{font-size:20px}}
+#variantes-metodos h2{margin-bottom:24px}
+#variantes-metodos .lead{font-size:25px}
+.ff-variant-definitions{margin:28px 0 0}
+.ff-variant-definitions>div{display:grid;grid-template-columns:360px 1fr;gap:30px;padding:16px 0;border-top:1px solid var(--line)}
+.ff-variant-definitions dt{font-size:25px;font-weight:600;line-height:1.35}
+.ff-variant-definitions dt span{font-size:21px;font-weight:400;color:var(--muted)}
+.ff-variant-definitions dd{margin:0;font-size:24px;line-height:1.4;color:var(--muted)}
+.ff-variant-definitions dd b{font-weight:600;color:var(--ink)}
+#limite .calendar-demo>div{align-self:stretch}
+#limite .calendar-demo>div>span{display:block;min-height:47px}
+#limite .calendar-demo .unfilled b{color:var(--muted)}
+@media(max-width:700px){#variantes-metodos .lead{font-size:20px}.ff-variant-definitions{margin-top:22px}.ff-variant-definitions>div{grid-template-columns:1fr;gap:8px;padding:18px 0}.ff-variant-definitions dt{font-size:22px}.ff-variant-definitions dt span{font-size:18px}.ff-variant-definitions dd{font-size:19px}#limite .calendar-demo{flex-wrap:wrap;gap:12px}#limite .calendar-demo>div{flex:1 1 40%}#limite .calendar-demo .gap{display:none}}
 #familias .family-columns{margin-top:32px}#familias .specs{margin-top:32px}
 #metricas .editorial{margin-top:24px}#metricas .metric-word{margin:24px 0}
 #ff-cero .lead{color:#c0c3b7}#ff-cero .hero-result{margin-bottom:30px}

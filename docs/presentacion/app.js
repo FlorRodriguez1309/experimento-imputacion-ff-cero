@@ -102,6 +102,7 @@ function renderEnsemble(){
 }
 function renderFF(){
  const rows=ffMethods.map(m=>{const t=test('EXP1',m,'E4','gain_at_n_fijo');return{family:'EXP1',method:m,value:t.delta_mean/1e6,p:t.p_holm,kind:'gain-delta',reference:'E4'};});
+ $('#ff-reference').innerHTML=`<b>Referencia: Forward fill solo.</b> Ganancia media: <b>$${fmt(summary('EXP1','E4').gain_mean/1e6)} millones.</b><br>La línea 0 representa esa referencia; los puntos muestran cuánto cambia la ganancia.`;
  $('#ff-chart').innerHTML=chartSVG(rows,{domain:[-1.25,1.5],ticks:[-1,-.5,0,.5,1,1.5],format:v=>signed(v),caption:'EXP1: diferencia de ganancia media de cinco variantes frente a Forward fill solo',pvalues:true,plotHeight:340});
  const medianDelta=test('EXP1','FF_MED_POST','E4','gain_at_n_fijo').delta_mean/1e6;
  $('#ff-takeaway').innerHTML=`<b>Interpretación:</b> FF + mediana posterior muestra la mayor mejora media (+$${fmt(medianDelta)} millones), pero <b>ninguna variante mejora significativamente la ganancia</b> frente a Forward fill solo.`;

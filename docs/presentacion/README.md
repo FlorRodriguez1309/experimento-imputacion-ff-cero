@@ -1,6 +1,6 @@
 # Presentación web del experimento
 
-Versión para exposición oral en 22 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
+Versión para exposición oral en 23 diapositivas. Sitio estático servido por GitHub Pages desde `main:/docs`, en `/presentacion/`.
 
 ## Uso
 
@@ -11,8 +11,11 @@ Versión para exposición oral en 22 diapositivas. Sitio estático servido por G
 - Diapositiva 8: ejemplo **simulado y simplificado** de Ridge con dos variables, una recta de regresión y la evolución de un saldo faltante entre rondas. No contiene datos ni resultados de la corrida.
 - Diapositiva 12: EXP1 / EXP2 y ganancia media por semilla frente a NaN.
 - Diapositiva 13: EXP1 / EXP2, ganancia / AUC del ensamble; tabla completa a un clic.
-- Diapositiva 14: cinco extensiones FF y tabla con p ajustados.
-- Diapositiva 18: puntos de las 30 semillas reales.
+- Diapositiva 14: definiciones visibles de las cinco variantes de Forward fill.
+- Diapositivas 15 y 16: ejemplos de las medianas previa/posterior y del límite de dos filas, antes de comparar resultados.
+- Diapositiva 17: ganancia de las cinco variantes frente a FF solo, con su ganancia media de referencia y tabla con p ajustados.
+- Diapositiva 18: resultado de FF + cero.
+- Diapositiva 19: puntos de las 30 semillas reales.
 - En celular se activa lectura vertical. Los gráficos de comparación se muestran como filas legibles con los mismos valores. El gráfico de semillas permite desplazamiento horizontal.
 - `?lectura=1` permite lectura vertical también en una computadora.
 

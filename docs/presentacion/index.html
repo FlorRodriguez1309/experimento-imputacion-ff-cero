@@ -5,8 +5,8 @@
 <title>¿Imputar mejora? · Experimentos colaborativos</title>
 <meta name="description" content="Imputación de valores faltantes en LightGBM. Resultados interactivos de los experimentos colaborativos de DMEyF, UBA 2026.">
 <meta name="theme-color" content="#f5f2eb">
-<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ff-variantes-20261130">
-<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ff-variantes-20261130"></script><script defer src="app.js?v=ff-variantes-20261130"></script>
+<link rel="stylesheet" href="vendor/reveal.css"><link rel="stylesheet" href="style.css?v=ff-orden-20261130">
+<script defer src="vendor/reveal.js"></script><script defer src="speech.js?v=ff-orden-20261130"></script><script defer src="app.js?v=ff-orden-20261130"></script>
 </head>
 <body>
 <a class="skip" href="#presentacion">Ir al contenido</a>
@@ -136,10 +136,32 @@
  <div id="ensemble-chart" class="chart" aria-live="polite"></div><p id="ensemble-takeaway" class="takeaway" aria-live="polite"></p>
  <p class="bottom-note">Comparación descriptiva de los ocho métodos mostrados: no se evaluó significación entre ensambles. Escala ampliada para ver diferencias pequeñas.</p>
 </section>
+<section id="variantes-metodos" data-title="Qué cambia en las cinco variantes" data-source="ff">
+ <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>Qué cambia en cada variante</h2>
+ <p class="lead">Partimos de Forward fill: recuperar el último dato conocido del mismo cliente.</p>
+ <dl class="ff-variant-definitions">
+  <div><dt>FF + cero</dt><dd>Aplicamos FF y completamos con <b>0</b> lo que todavía falta.</dd></div>
+  <div><dt>FF + indicadores<br><span>+ cantidad de faltantes</span></dt><dd>Guardamos una marca de qué datos faltaban y cuántos faltantes tenía cada fila. Después aplicamos FF.</dd></div>
+  <div><dt>FF + mediana previa</dt><dd>Calculamos la mediana con los <b>valores observados de train</b>. Aplicamos FF y rellenamos lo que queda con esa mediana.</dd></div>
+  <div><dt>FF + mediana posterior</dt><dd>Aplicamos FF y calculamos la mediana en <b>train ya rellenado</b>. Con ella completamos los faltantes restantes.</dd></div>
+  <div><dt>FF límite 2 filas</dt><dd>Arrastramos el último valor conocido hasta <b>dos filas faltantes consecutivas</b> del mismo cliente. La tercera queda faltante.</dd></div>
+ </dl>
+ <p class="bottom-note">Previa y posterior indican cuándo calculamos la mediana. En ambas variantes, la usamos para completar después de aplicar FF.</p>
+</section>
+<section id="medianas" data-title="Dos definiciones de mediana" data-source="ff">
+ <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>El orden cambia<br>la mediana</h2>
+ <div class="two median-columns"><div><h3>Mediana previa</h3><p>Valores observados de train</p><div class="number-sequence"><span>0</span><span>100</span></div><div class="median-result">Mediana <b>50</b></div></div><div><h3>Mediana posterior</h3><p>Train después de forward fill</p><div class="number-sequence"><span>0</span><span class="filled">0</span><span class="filled">0</span><span>100</span></div><div class="median-result">Mediana <b class="accent">0</b></div></div></div>
+ <p class="takeaway">El arrastre repite valores y cambia la mediana.<br>Ambas variantes completan lo que queda faltante después de FF.</p><p class="bottom-note">Medianas calculadas en train. Ejemplo ilustrativo. La mediana posterior es el control compartido de FF + cero.</p>
+</section>
+<section id="limite" data-title="Dos filas no garantizan dos meses" data-source="audit">
+ <p class="eyebrow">05 / VARIANTES DE FORWARD FILL</p><h2>Dos filas consecutivas</h2><p class="lead">Una variable de un mismo cliente. El límite cuenta filas faltantes, no meses.</p>
+ <div class="calendar-demo" aria-label="Ejemplo: enero tiene 80; mayo, octubre y noviembre están faltantes. El límite de dos filas rellena mayo y octubre con 80, pero noviembre queda como NaN."><div><small>Enero</small><b>80</b><span>Observado</span></div><span class="gap">4 meses</span><div><small>Mayo</small><b class="accent">80</b><span>1.ª fila faltante<br>Se rellena</span></div><span class="gap">5 meses</span><div><small>Octubre</small><b class="accent">80</b><span>2.ª fila faltante<br>Se rellena</span></div><span class="gap">1 mes</span><div class="unfilled"><small>Noviembre</small><b>NaN</b><span>3.ª fila faltante<br>No se rellena</span></div></div>
+ <p class="takeaway">La tercera fila faltante ya no recibe el valor arrastrado.</p><p class="bottom-note">Secuencia ilustrativa. En el panel real hay 53 saltos entre registros de más de un mes; la auditoría detectó valores arrastrados con nueve meses de antigüedad.</p>
+</section>
 <section id="variantes" data-title="Variantes de Forward fill" data-source="stats" class="chart-slide">
  <p class="eyebrow">05 / RESULTADOS</p><h2>¿Podemos mejorar Forward fill?</h2>
  <div class="chart-toolbar"><p>EXP1 · 30 corridas individuales · diferencia frente a FF, en millones de pesos</p><button class="text-button" data-table="ff">Ver tabla completa</button></div>
- <p class="chart-guide"><b>Variantes:</b> agregamos indicadores de ausencia y cantidad de faltantes, rellenamos lo que queda con cero o mediana, o limitamos el arrastre a dos filas.</p>
+ <p id="ff-reference" class="chart-guide" aria-live="polite"></p>
  <div id="ff-chart" class="chart" aria-live="polite"></div><p id="ff-takeaway" class="takeaway" aria-live="polite"></p>
  <p class="bottom-note">Wilcoxon pareado por semilla + ajuste de Holm. Comparamos ganancias de corridas individuales. No detectar diferencias no demuestra equivalencia.</p>
 </section>
@@ -149,16 +171,6 @@
  <div class="hero-result"><strong data-value="ffGain">295,82</strong><span>M$<small>ganancia del ensamble</small></span></div>
  <div class="three results-strip"><div><b>377</b><small>BAJA+2 capturadas</small></div><div><b>0,938077</b><small>AUC del ensamble</small></div><div><b>291,42 M$</b><small>ganancia media por semilla</small></div></div>
  <p class="bottom-note">EXP1, N=4.323. Mayor AUC por semilla que E4 (p Holm=0,0031), sin mejora concluyente de ganancia (p Holm=1).</p>
-</section>
-<section id="medianas" data-title="Dos definiciones de mediana" data-source="ff">
- <p class="eyebrow">06 / INTERPRETACIÓN</p><h2>El orden cambia<br>la mediana</h2>
- <div class="two median-columns"><div><h3>Mediana previa</h3><p>Valores observados de train</p><div class="number-sequence"><span>0</span><span>100</span></div><div class="median-result">Mediana <b>50</b></div></div><div><h3>Mediana posterior</h3><p>Train después de forward fill</p><div class="number-sequence"><span>0</span><span class="filled">0</span><span class="filled">0</span><span>100</span></div><div class="median-result">Mediana <b class="accent">0</b></div></div></div>
- <p class="takeaway">El arrastre repite algunos valores y cambia su peso en la mediana.</p><p class="bottom-note">Ambas usan train. Ejemplo ilustrativo. Conservamos ambas variantes. La mediana posterior es el control compartido de FF + cero.</p>
-</section>
-<section id="limite" data-title="Dos filas no garantizan dos meses" data-source="audit">
- <p class="eyebrow">06 / INTERPRETACIÓN</p><h2>Dos filas consecutivas</h2><p class="lead">El límite de forward fill cuenta registros faltantes.</p>
- <div class="calendar-demo" aria-label="Ejemplo: enero tiene 80, mayo y octubre faltantes. El límite de dos filas rellena ambos con 80."><div><small>Enero</small><b>80</b><span>Observado</span></div><span class="gap">4 meses</span><div><small>Mayo</small><b class="accent">80</b><span>1.ª fila faltante</span></div><span class="gap">5 meses</span><div><small>Octubre</small><b class="accent">80</b><span>2.ª fila faltante</span></div></div>
- <p class="takeaway">El panel real contiene 53 saltos entre registros de más de un mes.</p><p class="bottom-note">Secuencia ilustrativa. La auditoría también detectó valores arrastrados con nueve meses de antigüedad.</p>
 </section>
 <section id="semillas" data-title="Variabilidad entre semillas" data-source="results" class="chart-slide">
  <p class="eyebrow">06 / INTERPRETACIÓN</p><h2>Un resultado, 30 semillas</h2><div class="chart-toolbar"><p>EXP1 · ganancia de cada modelo · M$</p><span class="legend"><i></i> Semilla <i class="mean-dot"></i> Media</span></div>
